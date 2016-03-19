@@ -88,6 +88,8 @@ str.toInt
 ### 스칼라는 간결하다.
 * scala 프로그램은 보통 JAVA 보다 짧다. 보통 10배정도 즐어든다고한다??
  * 느낌상 최소 2~3배는 주는것 같다.
+* 세미콜론(;) 선택적이지만 일반적으로 사용하지 않는다.
+* 별도로 Retrun 을 안해줘도 함수 제일 마지막에 있는 변수를 리턴한다.
 ```
 class MyClass {
   private int index;
@@ -103,3 +105,18 @@ Java
 class MyClass(index : Int, name : String)
 ```
 scala
+* scala 클래스는 더 빨리 작성 하고 읽기 쉽다? (생산성이 매우 향상)
+ * scala를 잘 알고 있다면 가독성이 매우 빠르겠지만 JAVA 개발자가 본다면 그렇지 않다.
+ * 어려운 기술이나 문법이 들어가면 가독성이 매우 좋진 않지만 그래도 JAVA 코드보다는 좋다.
+* 타입추론(type inference)은 이런 간결성을 더욱 더 향상 시켜준다.
+ * 의미없이 반복적으로 타입 정보를 사용 할 필요가 없다.
+```
+val a = 3
+// a는 Int 
+val b = 4.0
+// b는 Float
+val c = a + b
+// c는 7.0 Flaot
+```
+
+### scala는 고 수준이다.
