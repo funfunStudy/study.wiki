@@ -1,4 +1,4 @@
-#Fun-FunctionalPrograming Study
+#Fun-FunctionalProgramming Study
 ## Refer
 * [scalaDocumentation](http://docs.scala-lang.org)
 * [programing in scala 2nd pdf](http://ccfit.nsu.ru/~den/Scala/programming_in_scala_2nd.pdf)
