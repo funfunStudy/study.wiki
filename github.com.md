@@ -86,4 +86,20 @@ str.toInt
  * 이를 암시적 변환(implict conversion) 이라 하며 JAVA 클래스에서 메소드를 찾은 후 없으면 Scala에 있는 StringOps 의 인스턴스로 변환 후 메소드를 찾는다.
 
 ### 스칼라는 간결하다.
- 
+* scala 프로그램은 보통 JAVA 보다 짧다. 보통 10배정도 즐어든다고한다??
+ * 느낌상 최소 2~3배는 주는것 같다.
+```
+class MyClass {
+  private int index;
+  private String name;
+  public MyClass(int index, String name){
+    this.index = index;
+    this.name = name;
+  }
+}
+```
+Java
+```
+class MyClass(index : Int, name : String)
+```
+scala
