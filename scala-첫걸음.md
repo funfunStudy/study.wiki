@@ -1,1 +1,34 @@
-ㅇㅇ
+# 2장 scala 첫걸음
+* 실제 코드를 사용해보자
+* [scala](http://www.scala-lang.org/downloads) 설치 
+* [IntelliJ](https://www.jetbrains.com/idea/) 설치
+
+# scala 인터프리터 사용법을 익히자
+* scala를 시작하는 가장 쉬운 방법은 인터프리터, 즉 scala 표현식과 프로그램을 쓸 수 있는 대화형 shell 을 사용하는 것이다.
+* command 창에 scala 라고 입력해 shell 을 시작할 수 있다.
+```
+myeongin-ui-MBP:~ myeongin$ scala
+Welcome to Scala version 2.11.7 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_25).
+Type in expressions to have them evaluated.
+Type :help for more information.
+
+scala> 1 + 2
+res0: Int = 3
+```
+* 1+2 와 같은 표현식을 입력하면 res0: Int = 3 이라고 인터프리터가 응답한다.
+ * res0은 자동으로 만들어진 결과값의 이름이며 0번째 result 라는 뜻이다.
+ * res0 은 식별자 로써 나중에 사용 할수 있다.
+* Int는 type이며 없은 결과값은 3이다.
+ * Int 타입은 scala 패키지의 Int를 말한다.
+ * scala 의 Int는 JAVA 의 int값에 대응하지만 그와 대응하는 클래스들이 들어 있다.
+* 무언가 출력을 하려면 println("hello world") 처럼 println()을 사용하면 된다.
+```
+scala> val msg = "Hello, world"
+msg: String = Hello, world
+```
+* msg는 타입추론을 통해 String으로 type을 추론했다는 결과다.
+```
+scala> println(msg)
+Hello, world
+```
+* var 과 val 은 모두 값을 할 당 할 수있는 변수를 의미하지만 var은 재할당이 가능하고 val은 재 할당이 불가능하다.
