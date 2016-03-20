@@ -120,3 +120,37 @@ val c = a + b
 ```
 
 ### scala는 고 수준이다.
+* 설계하고 사용하는 인터페이스의 추상화 수준을 높여서 복잡성을 관리할 수 있다.
+```
+boolean nameHasUpperCase = flase;
+for(int i=0; i< name.length(); ++i) {
+  if (Character.isUpperCase(name.charAt(i))) {
+    nameHasUpperCase = true;
+    break;
+  }
+}
+```
+JAVA
+```
+val nameHasUpperCase = name.exists(_.isUpper)
+```
+scala
+* JAVA 에서도 표현 할수 잇지만 interface 를 만들고 implement 해야된다. 한마디로 scala 보다 복잡하다
+
+### scala 는 정적 타입 언어다. (static type system)
+* 정적타입시스템은 변수나 표현식이 저장하거나 계산하는 값의 종류에 따라 이들을 분류한다.
+* 중첩 클래스와 Generic, 파라미터화한 타입을 허용하며, 교집합을 사용해 타입을 조합할 수도 있다.
+* 추상타입(abstract type)을 사용해 어떤 타입에서 상세 내용을 감출 수도 있다.
+* scala type system은 안전하면서 동시에 사용하기 유연한 인터페이스를 설계할 수 있도록 type을 조합하고 만들어내는데 있어 튼튼한 기초를 제공한다. 
+
+1. 프로퍼티 검증
+* runtime시점에 오류가 없음을 증명 할 수 있다. (compile 시점에 오류를 잡음)
+2. 안전한 리펙토링
+* 만약 정적타입 시스템이 아닌 프로그램에서 파라미터를 하나 더 넣는 리펙토링을 한다면 오류를 잡기 매우 힘들다.
+3. 문서화
+* 타입이 정해져 있고 타입추론을 통해 code를 간결하게 해줌으로 문서의 필요성이 낮아지고 문서도 간결해진다.
+```
+val x : HashMap[Int, String] = new HashMap[Int, Sting]()
+
+val x : Map[Int, String] = new HashMap()
+```
