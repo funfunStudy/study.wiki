@@ -117,3 +117,14 @@ false
 * scala를 사용해 명령형 프로그래밍을 할 수 도 있지만 함수형 스타일을 더 활용하자.
 * 두 스타일의 차이를 인지하자.
  * 코드에 var가 있다면 명령형이고 val만 있다면 함수형에 가깝다.
+
+### 파일의 내용을 줄 단위로 읽자
+```
+import scala.io.Source
+if( args.length > 0 ) {
+  for (line <- Source.fromFile(args(0)).getLines())
+    println(line.length + " " +line)
+  }
+else
+  Console.err.println("please enter filename")
+```
