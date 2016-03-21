@@ -3,7 +3,7 @@
 * [scala](http://www.scala-lang.org/downloads) 설치 
 * [IntelliJ](https://www.jetbrains.com/idea/) 설치
 
-# scala 인터프리터 사용법을 익히자
+### scala 인터프리터 사용법을 익히자
 * scala를 시작하는 가장 쉬운 방법은 인터프리터, 즉 scala 표현식과 프로그램을 쓸 수 있는 대화형 shell 을 사용하는 것이다.
 * command 창에 scala 라고 입력해 shell 을 시작할 수 있다.
 ```
@@ -31,4 +31,5 @@ msg: String = Hello, world
 scala> println(msg)
 Hello, world
 ```
+### 변수를 정의해보자
 * var 과 val 은 모두 값을 할 당 할 수있는 변수를 의미하지만 var은 재할당이 가능하고 val은 재 할당이 불가능하다.
