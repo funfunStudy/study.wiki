@@ -33,3 +33,27 @@ Hello, world
 ```
 ### 변수를 정의해보자
 * var 과 val 은 모두 값을 할 당 할 수있는 변수를 의미하지만 var은 재할당이 가능하고 val은 재 할당이 불가능하다.
+
+### 함수를 정의해보자
+```
+scala> def max(x: Int, y :Int) : Int = {
+     | if(x >y) x
+     | else y
+     | }
+max: (x: Int, y: Int)Int
+```
+* 함수의 시작은 def 로 선언한다. 파라미터는 타입추론을 하지 않기 때문에 콜론 뒤에 타입을 선언해야 한다.
+* 결과값은 타입을 지정하지 않아도 추론을 하지만 재귀적은 함수에는 결과값의 타입을 지정해줘야 한다.
+```
+scala> max(3,5)
+res0: Int = 5
+```
+* 함수를 선언하면 위와같이 사용한다.
+```
+scala> def greet() = println("Hello world")
+greet: ()Unit
+```
+* Unit type은 JAVA에서 void를 생각하면 된다.
+* 인터 프리터를 나갈 때는 :quit나 :q 를 입력한다.
+
+### scala 스크립트를 작성해보자
