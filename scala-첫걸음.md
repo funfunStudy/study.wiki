@@ -56,4 +56,50 @@ greet: ()Unit
 * Unit type은 JAVA에서 void를 생각하면 된다.
 * 인터 프리터를 나갈 때는 :quit나 :q 를 입력한다.
 
-### scala 스크립트를 작성해보자
+### 스크립트를 작성해보자
+1. 확장자가 .scala인 파일을 생성한다.
+2. scala 문법을 입력한다.
+3. scala를 실행한다.
+```
+myeongin-ui-MacBook-Pro:temp myeongin$ scala hello.scala 
+Hello world
+```
+
+### while로 루프를 돌고, if로 결정해보자
+```
+var i = 0
+while (i < args.length) {
+  println(args(i))
+  i +=1
+}
+```
+* 일반적으로 scala 는 인덴테이션을 2로 사용한다.
+* JAVA와 문법이 굉장히 유사하다
+* scala도 세미콜론을 사용해 문장을 구분하지만 대부분의 경우 생략해도 된다.
+
+### foreach 와 for를 사용해 이터레이션해보자
+```
+var args = "asdfas asdf asd"
+args.foreach(arg => println(arg))
+
+scala> var args = "asdfas asdf asd"
+args: String = asdfas asdf asd
+
+scala> args.foreach(arg => println(arg))
+a
+s
+d
+f
+a
+s
+ 
+a
+s
+d
+f
+ 
+a
+s
+d
+```
+* 함수형 언어의 주요 특성 중 하나는 함수가 1급 계층 요소다.
