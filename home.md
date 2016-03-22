@@ -7,5 +7,6 @@
 * [하스켈을 배워보자](http://learnyouahaskell.com/chapters)
 
 ## 진행상황
+* [2016-03-29](https://github.com/funfunStudy/study/wiki/2016-03-29)
 * [2016-03-22](https://github.com/funfunStudy/study/wiki/2016-03-22)
 * [2016-03-15](https://github.com/funfunStudy/study/wiki/2016-03-15)
