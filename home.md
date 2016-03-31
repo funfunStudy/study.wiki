@@ -8,6 +8,6 @@
 * [Programming in scala  정리](https://github.com/funfunStudy/study/wiki/Programming-in-scala-%EC%A0%95%EB%A6%AC)
 
 ## 진행상황
-* [2016-03-29](https://github.com/funfunStudy/study/wiki/2016-03-29)
+* [2016-03-31](https://github.com/funfunStudy/study/wiki/2016-03-29)
 * [2016-03-22](https://github.com/funfunStudy/study/wiki/2016-03-22)
 * [2016-03-15](https://github.com/funfunStudy/study/wiki/2016-03-15)
