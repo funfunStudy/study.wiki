@@ -1,8 +1,8 @@
 # 내용
 
 * application 시작(4장)
- * Array[String]을 유일한 인자로 받고 Unit를 반환하는 main이라는 메소드가 들어 있는 독립 싱글톤 객체 이름이라면 애플리케이션의 시작점 역할을 할 수 있다.
- * 스칼라는 항상 java.lng과 scala 패키지으 ㅣ멤버를 암시적으로 임포트 한다.(Predef 에 println, assert 메소드 등이 포함)
+ * Array[String]을 유일한 인자로 받고 Unit를 반환하는 main이라는 메소드가 들어 있는 독립 싱글턴 객체 이름이라면 애플리케이션의 시작점 역할을 할 수 있다.
+ * 스칼라는 항상 java.lng과 scala 패키지의 멤버를 암시적으로 임포트 한다.(Predef 에 println, assert 메소드 등이 포함)
 * 기본타입과 연산 (5장)
  * scala.Int는 자바 Lnag패키지 안의 값을 import하기 때문에 모두 사용이 가능하다.
  * 심볼리터럴
