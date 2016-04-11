@@ -1,7 +1,7 @@
 #Fun-FunctionalProgramming Study
 ## Refer
 * [scalaDocumentation](http://docs.scala-lang.org)
-* [programing in scala 2nd pdf](http://ccfit.nsu.ru/~den/Scala/programming_in_scala_2nd.pdf)
+* [programing in scala 2nd - pdf](http://ccfit.nsu.ru/~den/Scala/programming_in_scala_2nd.pdf)
 * [스칼라 학교](http://twitter.github.io/scala_school/ko/index.html) 번역 됨
 * 함수형 프로그래밍을 익히기 위한 Scala 공부.([Programming in Scala](http://book.naver.com/bookdb/book_detail.nhn?bid=8385979)  참고)
 * [하스켈을 배워보자](http://learnyouahaskell.com/chapters)
