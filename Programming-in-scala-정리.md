@@ -9,3 +9,4 @@
 9. [흐름 제어 추상화 (이형석)](https://github.com/funfunStudy/study/wiki/9%EC%9E%A5-%ED%9D%90%EB%A6%84%EC%A0%9C%EC%96%B4-%EC%B6%94%EC%83%81%ED%99%94)
 10. [상속과 구성 (김경국)](https://github.com/funfunStudy/study/wiki/10%EC%9E%A5-%EC%83%81%EC%86%8D%EA%B3%BC-%EA%B5%AC%EC%84%B1)
 11. [스칼라의 계층구조 (우명인)](https://github.com/funfunStudy/study/wiki/11%EC%9E%A5-%EC%8A%A4%EC%B9%BC%EB%9D%BC%EC%9D%98-%EA%B3%84%EC%B8%B5%EA%B5%AC%EC%A1%B0)
+12. [트레이트 (이형석)](https://github.com/funfunStudy/study/wiki/12%EC%9E%A5-%ED%8A%B8%EB%A0%88%EC%9D%B4%ED%8A%B8)
