@@ -6,6 +6,7 @@
 * 함수형 프로그래밍을 익히기 위한 Scala 공부.([Programming in Scala](http://book.naver.com/bookdb/book_detail.nhn?bid=8385979)  참고)
 * [하스켈을 배워보자](http://learnyouahaskell.com/chapters)
 * [Programming in scala  정리](https://github.com/funfunStudy/study/wiki/Programming-in-scala-%EC%A0%95%EB%A6%AC)
+* [스칼라로 전환](http://blog.seoh.xyz/2015/01/18/transitioning-to-scala/)
 
 ## 진행상황
 * [2016-04-26](https://github.com/funfunStudy/study/wiki/2016-04-26)
