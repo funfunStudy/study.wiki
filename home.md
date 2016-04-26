@@ -12,6 +12,7 @@
 * [스칼라 레벨가이드](http://www.scala-lang.org/old/node/8610)
 
 ## 진행상황
+* [2016-05-03](https://github.com/funfunStudy/study/wiki/2016-05-03)
 * [2016-04-26](https://github.com/funfunStudy/study/wiki/2016-04-26)
 * [2016-04-19](https://github.com/funfunStudy/study/wiki/2016-04-19)
 * [2016-04-12](https://github.com/funfunStudy/study/wiki/2016-04-12)
