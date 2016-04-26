@@ -1,5 +1,11 @@
 * Scala Ref
- * dd
+ * [scalaDocumentation](http://docs.scala-lang.org)
+ * [programing in scala 2nd - pdf](http://ccfit.nsu.ru/~den/Scala/programming_in_scala_2nd.pdf)
+ * [스칼라 학교](http://twitter.github.io/scala_school/ko/index.html) 번역 됨
+ * 함수형 프로그래밍을 익히기 위한 Scala 공부.([Programming in Scala](http://book.naver.com/bookdb/book_detail.nhn?bid=8385979)  참고)
+ * [Programming in scala  정리](https://github.com/funfunStudy/study/wiki/Programming-in-scala-%EC%A0%95%EB%A6%AC)
+ * [스칼라로 전환](http://blog.seoh.xyz/2015/01/18/transitioning-to-scala/)
+ * [스칼라 레벨가이드](http://www.scala-lang.org/old/node/8610)
 * Programming in Scala 
  * [확장가능한 언어](github.com/funfunStudy/study/wiki/pic-1)
  * [scala 첫걸음](https://github.com/funfunStudy/study/wiki/scala-%EC%B2%AB%EA%B1%B8%EC%9D%8C)
