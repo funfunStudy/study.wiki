@@ -8,7 +8,7 @@
  * [Programming in scala  정리](https://github.com/funfunStudy/study/wiki/Programming-in-scala-%EC%A0%95%EB%A6%AC)
  * [스칼라로 전환](http://blog.seoh.xyz/2015/01/18/transitioning-to-scala/)
  * [스칼라 레벨가이드](http://www.scala-lang.org/old/node/8610)
-* Programming in Scala 
+* Programming in Scala 정리
  * [확장가능한 언어](github.com/funfunStudy/study/wiki/pic-1)
  * [scala 첫걸음](https://github.com/funfunStudy/study/wiki/scala-%EC%B2%AB%EA%B1%B8%EC%9D%8C)
  * [두번째 걸음](https://github.com/funfunStudy/study/wiki/scala-%EB%91%90-%EB%B2%88%EC%A7%B8-%EA%B1%B8%EC%9D%8C)
