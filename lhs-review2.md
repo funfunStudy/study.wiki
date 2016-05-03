@@ -32,6 +32,7 @@ val multiplier = (i:Int) => i * factor
  		* 자바는 메소드 구현을 해줘야 함
 * thin & rich interface
 * stackable modification
+	* 맨오른쪽 부터 상위 클래스에서 올라가는 형식  
 
 
 # 케이스(case) 클래스와 패턴 매치
