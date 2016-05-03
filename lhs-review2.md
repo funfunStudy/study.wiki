@@ -3,7 +3,7 @@
 * Tuple 22인자까지만 
 * 장점 
 	* 여러개의 타입 값을 간단하게 하나의 단위로 묶을 수 있음 
-	* 여러개의 반환값을 쉽게 리턴시켜줄 수 있음
+	* 여러개의 반환값을 쉽게 리턴시켜줄 수 있음 
 
 ```scala
 val myTuple = (123, "abc")
@@ -38,7 +38,7 @@ val multiplier = (i:Int) => i * factor
 # 케이스(case) 클래스와 패턴 매치
 * 케이스 클래스는 손쉽게 내용을 어떤 클래스에 저장하고, 그에 따라 매치를 하고 싶은 경우 사용한다. new를 사용하지 않고도 케이스 클래스의 인스턴스 생성이 가능하다.
 * 케이스 클래스는 자동으로 생성자 인자에 따른 동등성 검사(hashCode, equals)를 제공하며, 또한 보기 좋은 toString 메소드도 제공
-* 디폴트 케이스를 만들어 주지 않으면  MatchError 발생 (다른 대안 없을 경우)
+* match 에 성공하지 않는 selector 인 경우엔 (아무런 case 에도 만족하지 않는다면) MatchError 예외가 발생하므로, 모든 가능한 경우에 대한 처리를 하고자 한다면 반드시 디폴트 케이스를 추가해야 한다.
 	* case _ => 
 * 패턴 => 계산할 표현식
 	* 상수 패턴 : case '+' => x 
@@ -54,11 +54,11 @@ val multiplier = (i:Int) => i * factor
 	* case (패턴) (조건절) => 계산할 표현식
 	* ex> case s: String if s == 'a' => ...
 * 패턴 겸침
-	* 패턴이 겹칠 경우 맨처음 case 선언한 부분이 먼저 호출됨
-	* 컴파일러 경고표시만 할뿐 실행하는데 지장이 없음 
+	* 하나의 match 문에서 먼저 작성된 case 를 이후 case 에서 재사용 가능 
 * 봉인한 클래스
 	* 최상의 슈퍼클래스를 (sealed)로 선언
-	* 컴파일러가 경고 메세지와 함께 놓친 패턴의 조합을 환기시켜줌  
+	* 컴파일러가 경고 메세지와 함께 놓친 패턴의 조합을 환기시켜줌 
+		* 이를 막기 위한 방법은 default case 를 작성해주어 exception 을 throw 해주는 방법도 있으나 @unchecked 어노테이션을 활용하는 방법 있음 
 * Option 타입 : case문에서 선택적인 값을 나타내기 위해서 사용을 권장
 	* Some(값), None
 	* None : 아무것도 아닌값, No Value (null 여부 검사 안해도 됨)
@@ -67,8 +67,9 @@ val multiplier = (i:Int) => i * factor
 * 패턴은 어디에나
 	* 시퀀스로 부분함수 만들기 
 		* PartialFuntion
-			* 함수는 정의된 모든 인자 값에 대해 동작하는 클래스 
+			* 부분함수란 일부의 입력에 대해서만 처리를 하며, 처리하지 않은 입력에 대해서는 오류의 가능성을 가지고 있거나, 혹은 종료가 되지 않는 함수를 뜻한다.
 			* isDefinedAt : 주어진 인자를 받을 수 있는지
+	* for 표현식에서 패턴 사용하기
 
 
 
@@ -141,10 +142,26 @@ res28: String = something else
 
 ///////////////////////////////////////////////////////////////////
 // case 시퀀스로 부분 함수 만들기 
+
+// 컴파일러가 우선 getSecond 함수에 대해서는 warning을 알려준다. 사유는 Nil 처리가 안되어있다는 것이다.
+def getSecond(x: List[Int]) = x match { 
+    case x :: y :: _ => y
+}
+println(getSecond(List()))  // scala.MatchError
+
+// PartialFunction 을 이용하여 컴파일러에게 해당 함수가 부분함수임을 알려줄 필요
+val getSecond: PartialFunction[List[Int], Int] = {
+    case x :: y :: _ => y
+}
+getSecond.isDefinedAt(List(1, 2, 3))    // result : true
+getSecond.isDefinedAt(List())           // result : false
+println(getSecond(List(1, 2, 3)))       // 2
+println(getSecond(List()))  // scala.MatchError
+
+
 val second: PartialFuntion[List[Int], Int] = {
 	case x :: y _ => y
 }
-
 
 // 같은 코드
 val second = new PartialFuntion[List[Int], Int] {
@@ -156,4 +173,17 @@ val second = new PartialFuntion[List[Int], Int] {
 		case _ => false
 	}
 }
+///////////////////////////////////////////////////////////////////
+// for 표현식에서 패턴 사용하기
+var captials = ("France" -> "paris", " Japan" -> "Tokyo")
+for((country, city) <- capitals)
+    println("the capital of " + country + " is " + city)
+val result = List(Some("Apple"), None, Some("orange"))
+for(Some(fruit) <- result) println(fruit)
+ 
+// 아래는 출력
+the capital of France is Paris
+the capital of Japan is Tokyo
+Apple
+orange
 ```
