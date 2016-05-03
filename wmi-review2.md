@@ -6,3 +6,4 @@
 
 ### 믹스인
 [ScalaDocumentation](http://docs.scala-lang.org/ko/tutorials/tour/mixin-class-composition)
+* 둘다 구현체가 있는 경우 자바에서는 다중 상속이 불가능하지만 scala는 믹스인이라는 개념을 통해 가능하다.
