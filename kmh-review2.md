@@ -141,3 +141,115 @@ for(arg <- args)
    println(arg)
 
 arg는 val의 이름이다. for루프를 돌때마다 arg에 새값이 들어가기 때문에, arg가 변수처럼 보일지 몰라고 실제로는 val이다. 그래서 for표현식의 본문에서 arg를 재할당 할 수 없다.
+
+## 3장. 스칼라 두 번째 걸음
+### 7. 배열타입 파라미터를 지정해보자.
+
+스칼라에서는 new를 사용해 객체를 인스턴스화 할수 있다. 즉 클래스의 인스턴스를 만들 수 있다. 스칼라에서 객체를 인스턴스화 할 때, 값과 타입을 파라미터로 넘길 수 있다. 
+
+파라미터화 라는 말은 인스턴스를 생성할때 그 인스턴스를 설정한다는 뜻
+
+새로운 java.math.BigInteger 인스턴스를 만들고 값 "12345"로 그 인스턴스를 파라미터화 한다.
+
+val big = new java.math.BigInteger("12345")
+
+ : Array[String]형으로 타입 지정하여 명시적으로 나타낼수 있다.
+
+val greetStrings: Array[String] = new Array[String] (3)
+greetStrings(0) = "Hello"
+greetStrings(1) = ","
+greetStrings(2) = "world!\n"
+ 
+위의 코드는 val의 의미와 관련해 중요한 의미를 갖는다.
+어떤 변수를 val로 지정하면 그 변수를 재할당할 수 없다. 하지만 그 변수가 나타내는 객체는 잠재적으로 여전히 변경 가능하다.
+따라서 greetStrings에 다른 변수를 넣을수는 없으며 항상 초기화 시 설정한것과 같은 Array[String] 타입의 배열을 가리킨다. 하지만 Array[String]의 원소는 언제나 변경가능하다. (배열 자체는 변경가능하다. -> mutable)
+
+scala> 1+2 
+1이라는 값의 Int객체, 1에대해 +라는 이름의 메소드를 호출한다, Int객체 2를 +메소드에 전달한다.
+(1).+(2)로 쓸 수도 있다.
+
+어떤 변수 뒤에 괄호로 둘러싼 인자들이 있는 표현식에 할당을 하면 컴파일러는 괄호 안에 있는 인자와 등호 오른쪽의 값을 모두 인자로 넣어서 update 메소드를 호출한다.
+greetStrings(0) = "Hello"   =>   greetStrings.update(0, "Hello")
+ 
+스칼라에서 배열을 초기화 할수있는 더 간편한 방법은 다음과 같다.
+val numNames = Array("zero", "one", "two")
+ 
+apply라는 이름의 팩토리 메소드를 호출한다. 이 메소드는 새로운 배열을 만들어서 반환한다. apply메소드는 임의 개수의 인자를 받을 수 있다.
+
+### 8. 리스트를 사용해보자.
+
+메소드의 유일한 동작은 계산을 해서 값을 반환하는 것뿐이어야 한다. 이런 접근 방법을 택할 때 얻을 수 있는 이점은 메소드가 덜 얽히므로 더 많이 신뢰할수 있으며 재사용할수 있다는 점.
+
+스칼라 배열: 같은 타입의 객체로 이뤄진 변경 가능 한 시퀀스(순서를 정해 원소를 나열 한것)
+
+스칼라 리스트: 같은 타입의 객체로 이뤄진 변경 불가능한 시퀀스(순서를 정해 원소를 나열 한것)
+
+
+스칼라 리스트 예
+val oneTwoThree = List(1, 2, 3)
+ 
+:::  라는 메소드는 두 리스트를 이어붙인다.
+
+::(콘즈) 는 새 원소를 기존 리스트의 맨 앞에 추가한 새 리스트를 반환한다.
+
+Nil 은 빈리스트를 의미한다.
+
+
+왜 리스트 뒤에 추가하지 않을까?
+List 뒤에 원소를 추가하는 연산은 리스트의 길이에 비례한 시간이 걸리기 때문이다.
+반면 ::를 사용해 맨 앞에 추가하는 것은 상수 시간이 걸린다.
+
+리스트 끝에 Nil을 필요로 하는 이유는 ::가 List 클래스의 멤버이기 때문이다. 만약 1::2::3만을 사용했다면, 3은 Int라서 :: 메소드가 없기 때문에 컴파일 실패한다.
+
+### 9. 튜플을 사용해보자.
+
+튜플은 또 다른 유용한 컨테이너 객체이다. 리스트와 마찬가지로 변경 불가능하다. 하지만 튜플에는 각기 다른 타입의 원소를 넣을 수 있다.
+튜플의 인덱스는 1부터 시작한다.
+
+
+튜플을 만들고 사용해보자.
+val pair = (99, "Luftballons")
+println(pair._1)
+println(pair._2)
+
+### 10. 집합과 맵을 써보자.
+집합과 맵에 대해서는 변경 가능한 것과 변경 불가능한 것을 모두 제공한다.
+
+[집합]
+변경 불가능한 집합을 만들고, 초기화하고, 사용하기
+var jetSet = Set("Boeing", "Airbus")
+jetSet +="Lear"
+println(jetSet .contains("Cessna"))
+
++는 원소를 추가한 새로운 집합을 반환한다.
+변경 불가능한 집합에서는 재할당 해야하므로 var로 선언
+
+
+변경 가능한 집합을 만들고, 초기화하고, 사용하기
+import scala.collection.mutable.Set
+val jetSet2 = Set("Boeing", "Airbus")
+jetSet2 +="Lear"
+println(jetSet2)
+
+mutable.set을 임포트하여 사용했기때문에 변경가능한 집합으로 초기화한다.
+변경가능한 집합이므로 += 메소드가 있으며 jetSet2 +="Lear" 은 jetSet2.+=("Lear")라고 쓸수도 있다.
+
+[맵]
+변경 불가능한 맵을 만들고, 초기화하고, 사용하기
+val romanNumeral = Map (1 -> "I", 2-> "II", 3->"III", 4->"IV", 5->"V" )
+println(romanNumeral (4))
+
+변경 가능 맵을 만들고, 초기화하고, 사용하기
+import scala.collection.mutable.Map
+val treasureMap = Map[Int, String]()
+treasureMap  += (1-> "Go to island.")
+treasureMap  += (2-> "Find big X on ground.")
+treasureMap  += (3-> "Dig.")
+println(treasureMap(2))
+
+### 11. 함수형 스타일을 인식하는 법을 배우자
+
+코드에 var가 있다면 명령형
+코드에 val가 있다면 함수형 스타일
+
+### 12. 파일의 내용을 줄 단위로 읽자
