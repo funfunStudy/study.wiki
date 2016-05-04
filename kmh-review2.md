@@ -39,7 +39,7 @@
 간결성: 동일한 프로그램을 자바로 작성했을 때에 비해 전형적인 스칼라 프로그램은 절반 정도 코드 줄 수가 줄어든다.
 
 자바코드
-```
+```java
 class MyClass {
 private int index;
 private String name;
