@@ -61,6 +61,9 @@ trait Z extends Y {
     super.a
   }
 }
+// 계층
+> A - X 
+> A - Y - Z
 
 new AnyRef with X with Y   // Y  X  A
 new AnyRef with Y with X   // X  Y  A 
