@@ -34,6 +34,49 @@ val multiplier = (i:Int) => i * factor
 * stackable modification
 	* 맨오른쪽 부터 상위 클래스에서 올라가는 형식  
 
+```scala
+trait A {
+   def a = {
+    print(" A ")
+  }
+}
+
+trait X extends A {
+  override def a = {
+    print(" X ")
+    super.a
+  }
+}
+
+trait Y extends A {
+  override def a = {
+    print(" Y ")
+    super.a
+  }
+}
+
+trait Z extends Y {
+  override def a = {
+    print(" Z ")
+    super.a
+  }
+}
+
+val yx = new AnyRef with Y with X
+val xy2 = new X with A with Y
+val xy3 = new Z with Y with A with X
+val xy4 = new Z with X with A with Y
+val xy5 = new X with Z with A with Y
+val xy6 = new A with Z with Y with X
+
+ Y  X  A 
+ X  Y  A 
+ Y  X  A 
+ X  Z  Y  A 
+ X  Z  Y  A 
+ Z  Y  X  A 
+ X  Z  Y  A 
+```
 
 # 케이스(case) 클래스와 패턴 매치
 * 케이스 클래스는 손쉽게 내용을 어떤 클래스에 저장하고, 그에 따라 매치를 하고 싶은 경우 사용한다. new를 사용하지 않고도 케이스 클래스의 인스턴스 생성이 가능하다.
