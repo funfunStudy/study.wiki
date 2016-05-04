@@ -62,12 +62,12 @@ trait Z extends Y {
   }
 }
 
-val yx = new AnyRef with Y with X
-val xy2 = new X with A with Y
-val xy3 = new Z with Y with A with X
-val xy4 = new Z with X with A with Y
-val xy5 = new X with Z with A with Y
-val xy6 = new A with Z with Y with X
+new AnyRef with Y with X
+new X with A with Y
+new Z with Y with A with X
+new Z with X with A with Y
+new X with Z with A with Y
+new A with Z with Y with X
 
  Y  X  A 
  X  Y  A 
