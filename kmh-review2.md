@@ -8,7 +8,8 @@
  3. 컬렉션과 고차 함수, 클로저, 다양한 연산자를 활용하면 도메인 특화언어DSL를 함수 언어를 통해 정의할 수 있고, 
     이렇게 만든 DSL을 기존 시스템이나 다른 모듈들과 매끄럽게 통합해 활용할 수 있다.
 
-함수형 프로그래밍 구성요소 -> 관심 대상을 간단한 부품으로부터 빠르고 쉽게 만들 수 있다. 
+함수형 프로그래밍 구성요소 -> 관심 대상을 간단한 부품으로부터 빠르고 쉽게 만들 수 있다.
+
 객체지향 구성요소 -> 더큰 시스템을 구조화하고 새로운 요구에 맞춰 구조를 쉽게 변형할 수 있다.
 
 위 두가지 스타일을 조합하여 새로운 유형의 프로그래밍 패턴과 컴포넌트 추상화를 표현할수 있다.
@@ -38,17 +39,17 @@
 간결성: 동일한 프로그램을 자바로 작성했을 때에 비해 전형적인 스칼라 프로그램은 절반 정도 코드 줄 수가 줄어든다.
 
 자바코드
-`class MyClass {`
-`private int index;`
-`private String name;`
-`public MyClass(int index, String name) {`
-`this.index= index;`
-`this.name = name;`
-`}`
-`}`
+class MyClass {
+private int index;
+private String name;
+public MyClass(int index, String name) {
+this.index= index;
+this.name = name;
+}
+}
 
 스칼라 코드
-`class MyClass(index: Int, name: String)`
+class MyClass(index: Int, name: String)
 
 **간결성**: 스칼라의 타입추론(type inference)은 간결성을 가능하게 하는 요소다.
 
