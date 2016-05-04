@@ -62,20 +62,15 @@ trait Z extends Y {
   }
 }
 
-new AnyRef with Y with X
-new X with A with Y
-new Z with Y with A with X
-new Z with X with A with Y
-new X with Z with A with Y
-new A with Z with Y with X
+new AnyRef with X with Y   // Y  X  A
+new AnyRef with Y with X   // X  Y  A 
+new X with A with Y        // Y  X  A 
+new Z with Y with A with X // X  Z  Y  A
+new Z with X with A with Y // X  Z  Y  A
+new X with Z with A with Y // Z  Y  X  A
+new A with Z with Y with X // X  Z  Y  A
 
- Y  X  A 
- X  Y  A 
- Y  X  A 
- X  Z  Y  A 
- X  Z  Y  A 
- Z  Y  X  A 
- X  Z  Y  A 
+
 ```
 
 # 케이스(case) 클래스와 패턴 매치
