@@ -38,17 +38,17 @@
 간결성: 동일한 프로그램을 자바로 작성했을 때에 비해 전형적인 스칼라 프로그램은 절반 정도 코드 줄 수가 줄어든다.
 
 자바코드
-class MyClass {
-    private int index;
-    private String name;
-    public MyClass(int index, String name) {
-    this.index= index;
-    this.name = name;
-   }
-}
+`class MyClass {`
+    `private int index;`
+    `private String name;`
+    `public MyClass(int index, String name) {`
+    `this.index= index;`
+    `this.name = name;`
+   `}`
+`}`
 
 스칼라 코드 
-class MyClass(index: Int, name: String) 
+`class MyClass(index: Int, name: String) `
 
 **간결성**: 스칼라의 타입추론(type inference)은 간결성을 가능하게 하는 요소다.
 
