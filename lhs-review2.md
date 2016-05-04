@@ -110,6 +110,7 @@ new A with Z with Y with X // X  Z  Y  A
 		* PartialFuntion
 			* 부분함수란 일부의 입력에 대해서만 처리를 하며, 처리하지 않은 입력에 대해서는 오류의 가능성을 가지고 있거나, 혹은 종료가 되지 않는 함수를 뜻한다.
 			* isDefinedAt : 주어진 인자를 받을 수 있는지
+                        * Scala의 partially applied function과 partial function 이해하기(https://blog.outsider.ne.kr/953)
 	* for 표현식에서 패턴 사용하기
 
 
