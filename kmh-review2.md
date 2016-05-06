@@ -41,16 +41,18 @@
 자바코드
 ```java
 class MyClass {
-private int index;
-private String name;
-public MyClass(int index, String name) {
-this.index= index;
-this.name = name;
-}
+  private int index;
+  private String name;
+  public MyClass(int index, String name) {
+    this.index= index;
+    this.name = name;
+  }
 }
 ```
 스칼라 코드
+```scala
 class MyClass(index: Int, name: String)
+```
 
 **간결성**: 스칼라의 타입추론(type inference)은 간결성을 가능하게 하는 요소다.
 
@@ -65,8 +67,10 @@ class MyClass(index: Int, name: String)
 
 ### 1. 스칼라를 시작하는 가장 쉬운 방법은 스칼라 인터프리터
 
+```scala
 scala> 1+2
 res0: Int =3 
+```
  
 * 계산 결과 값을 나타낼 때 사용할 수 있는, 자동으로 만들어졌거나 사용자가 정의한 이름(여기서는 res0이다. 이는 0번째 결과 라는 뜻이다.)
 * 콜론(:) 과 결과의 타입(여기서는 Int)
@@ -74,8 +78,10 @@ res0: Int =3
 * 사용자가 입력한 표현식을 계산에 얻은 결과 값(여기서는 3)
 
 res번호 식별자는 나중에 사용할수있다.
+```scala
 scala> res0*3
 res1: Int =9
+```
 
 ### 2. 변수를 정의해보자
 
@@ -89,12 +95,14 @@ res1: Int =9
 
 스칼라 컴파일러는 파라미터 타입을 추론하지 않기 때문에 모든 **파라미터**에는 콜론과 함께 **타입 지정**을 해줘야한다.
 
+```scala
 def max (x: Int, y: Int) : Int = {
    if(x > y)
      x
    else
      y
 } 
+```
 
 * def는 함수 정의를 시작한다.
 * max는 함수 이름이다.
