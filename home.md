@@ -12,6 +12,7 @@
 
 ## 진행상황
 * 함수형 프로그래밍을 익히기 위한 Scala 공부.([Programming in Scala](http://book.naver.com/bookdb/book_detail.nhn?bid=8385979)  참고)
+ * [2016-05-09](https://github.com/funfunStudy/study/wiki/2016-05-09)
  * [2016-05-03](https://github.com/funfunStudy/study/wiki/2016-05-03)
  * [2016-04-26](https://github.com/funfunStudy/study/wiki/2016-04-26)
  * [2016-04-19](https://github.com/funfunStudy/study/wiki/2016-04-19)
