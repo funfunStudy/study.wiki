@@ -26,3 +26,4 @@
  * [케이스 클래스와 패터매치](https://github.com/funfunStudy/study/wiki/15%EC%9E%A5-%EC%BC%80%EC%9D%B4%EC%8A%A4-%ED%81%B4%EB%9E%98%EC%8A%A4%EC%99%80-%ED%8C%A8%ED%84%B4%EB%A7%A4%EC%B9%98)
  * [리스트](https://github.com/funfunStudy/study/wiki/16%EC%9E%A5-%EB%A6%AC%EC%8A%A4%ED%8A%B8)
  * [컬렉션](https://github.com/funfunStudy/study/wiki/17%EC%9E%A5-%EC%BB%AC%EB%A0%89%EC%85%98)
+ * [상태가 있는 객체](https://github.com/funfunStudy/study/wiki/18%EC%9E%A5%20%EC%83%81%ED%83%9C%EA%B0%80%20%EC%9E%88%EB%8A%94%20%EA%B0%9D%EC%B2%B4)
