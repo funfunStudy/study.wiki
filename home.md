@@ -9,6 +9,7 @@
 * [Programming in scala  정리](https://github.com/funfunStudy/study/wiki/Programming-in-scala-%EC%A0%95%EB%A6%AC)
 * [스칼라로 전환](http://blog.seoh.xyz/2015/01/18/transitioning-to-scala/)
 * [스칼라 레벨가이드](http://www.scala-lang.org/old/node/8610)
+* [awesome-scala](https://github.com/lauris/awesome-scala)
 
 ## 진행상황
 * 함수형 프로그래밍을 익히기 위한 Scala 공부.([Programming in Scala](http://book.naver.com/bookdb/book_detail.nhn?bid=8385979)  참고)
