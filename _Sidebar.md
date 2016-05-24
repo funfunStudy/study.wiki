@@ -29,7 +29,7 @@
  * [상태가 있는 객체](https://github.com/funfunStudy/study/wiki/18%EC%9E%A5%20%EC%83%81%ED%83%9C%EA%B0%80%20%EC%9E%88%EB%8A%94%20%EA%B0%9D%EC%B2%B4)
  * [타입 파라미터화](https://github.com/funfunStudy/study/wiki/19%EC%9E%A5%20%ED%83%80%EC%9E%85%20%ED%8C%8C%EB%9D%BC%EB%AF%B8%ED%84%B0%ED%99%94)
  * [추상 멤버](https://github.com/funfunStudy/study/wiki/20%EC%9E%A5%20%EC%B6%94%EC%83%81%EB%A9%A4%EB%B2%84)
-* [암시적 변환과 암시적 파라미터
+ * [암시적 변환과 암시적 파라미터
 (김경국)](https://github.com/funfunStudy/study/wiki/21장 암시적 변환과 암시적 파라미터
 )
-* [리스트 구현(길민희)](https://github.com/funfunStudy/study/wiki/22장 리스트 구현)
+ * [리스트 구현(길민희)](https://github.com/funfunStudy/study/wiki/22장 리스트 구현)
