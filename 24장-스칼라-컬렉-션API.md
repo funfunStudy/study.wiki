@@ -268,3 +268,45 @@ def cachedF(arg: String) = cache get arg match {
 ```
 
 ### 동기화한 집합과 맵
+스레드 안전한 맵이 필요하다면 SynchronizeMap 트레이트를 원하는 특정 맵 구현에 믹스인 하면 된다.
+```scala
+new HashMap[String, String] with
+          SynchronizedMap[String, String]
+```
+```scala
+override def default(key: String) =
+          "Why do you want to know?"
+```
+```scala
+import scala.collection.mutable.{Map,
+            SynchronizedMap, HashMap}
+        object MapMaker {
+          def makeMap: Map[String, String] = {
+              new HashMap[String, String] with
+                  SynchronizedMap[String, String] {
+                override def default(key: String) =
+                  "Why do you want to know?"
+} }
+}
+```
+동기적인 컬렉션을 사용하려고 고려 중이라면 이런 방법 대신에 java.util.concurrent의 사용을 생각해 보거나 스칼라 액터에 동기화를 고려하지 않은 컬렉션을 사용하는 쪽이 나을 것이다. 액터는 32장에서 설명
+
+### 변경 불가능한 구체적인 컬렉션 클래스
+스칼라가 제공하는 변경 불가능한 구체적인 컬렉션 클래스는 다양하다. 각각은 구현하는 트레이트나 무한한지 여부, 여러 연산의 속도 등이 다르다.
+
+* 리스트
+ * 리스트는 유한한 변경 불가능한 시퀀스다.
+ * head나 tail에 접근하기 위해서는 상수시간이 걸린다.
+ * 다른 많은 연산은 선형 시간이 걸린다. 16장과 22장에 자세히 설명
+* 스트림
+ * 스트림은 리스트와 비슷하지만, 원소를 지연 계산한다는 점이 다르다. 이로 인해 스트림은 무한할 수가 있다.
+ * 외부에서 요청하는 원소만 계산한다. 그 외에는 리스트와 비슷하다.
+ * 리스트를 :: 연산자로 구성하는 반면 스트림은 #::를 사용해 구성한다.
+```scala
+scala> val str = 1 #:: 2 #:: 3 #:: Stream.empty
+  str: scala.collection.immutable.Stream[Int] = Stream(1, ?)
+```
+ * 이 스트림의 헤드는 1이고 테일은 2와 3이 들어있지만 인터프리터가 테일 부분을 표시하지 않았다.
+  * 이는 아직 계산이 이뤄지지 않았기 때문이다.
+  * 스트림은 요청을 받으면 그 때 계산을 한다. 따라서 스트림의 toString 메소드는 추가 계산을 요구하지 않도록 주의를 기울인다.
+* 백터
