@@ -55,3 +55,20 @@ Traversable
             HashMap (immutable)
             EmptyMap, Map1, Map2, Map3, Map4
 ```
+```scala
+Traversable(1, 2, 3)
+  Iterable("x", "y", "z")
+  Map("x" -> 24, "y" -> 25, "z" -> 26)
+  Set(Color.Red, Color.Green, Color.Blue)
+  SortedSet("hello", "world")
+  Buffer(x, y, z)
+  IndexedSeq(1.0, 2.0)
+  LinearSeq(a, b, c)
+```
+모든 컬렉션은 ```Traversable``` 이 제공하는 API를 지원하지만 반환하는 타입은 루트 클래스인 ```Traversable``` 이 아니고 구체적인 개별 클래스다.
+```scala
+scala> List(1, 2, 3) map (_ + 1)
+        res0: List[Int] = List(2, 3, 4)
+        scala> Set(1, 2, 3) map (_ * 2)
+        res1: scala.collection.immutable.Set[Int] = Set(2, 4, 6)
+```
