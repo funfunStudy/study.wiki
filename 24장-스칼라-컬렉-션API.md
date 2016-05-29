@@ -72,3 +72,16 @@ scala> List(1, 2, 3) map (_ + 1)
         scala> Set(1, 2, 3) map (_ * 2)
         res1: scala.collection.immutable.Set[Int] = Set(2, 4, 6)
 ```
+
+### Traversable 트레이트
+컬렉션 계층의 가장 꼭대기에는 Traversable(순회가능)가 있다. Traversable 에 있는 유일한 연산은 ```foreach``` 뿐이다.
+```scala
+def foreach[U](f: Elem => U)
+```
+클래스가 Traversable을 구현하려면 이 메소드만 정의하면 된다. 다른 모든 메소드는 Traversable의 것을 상속한다.
+foreach 메소드의 목적은 컬렉션의 모든 원소를 순회하면서 주어진 연산 f 를 각 원소에 적용하는 것이다.  
+연산타입은 ```Elem => U ``` 로 Elem은 컬렉션 원소의 타입이고, U는 임의의 결과 타입이다.
+* f를 호출하는 이유는 부수 효과 때문이다.
+메소드 들은 555p를 참조
+
+### Iterable 트레이트
