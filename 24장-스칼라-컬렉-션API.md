@@ -85,3 +85,37 @@ foreach 메소드의 목적은 컬렉션의 모든 원소를 순회하면서 주
 메소드 들은 555p를 참조
 
 ### Iterable 트레이트
+두번째 트레이트는 ```Iterable``` 이다.  
+```Iterable``` 는 컬렉션의 원소를 하나하나 돌려준다. ```Iterable```은 ```Traversable``` 에 있는 ```foreach``` 메소드를 ```iterator``` 를 사용해 정의한다.
+```scala
+def foreach[U](f: Elem => U): Unit = {
+    val it = iterator
+    while (it.hasNext) f(it.next())
+}
+```
+```Iterable```의 서브 클래스 중 상당수는 ```Iterable``` 에 있는 표준 ```foreach``` 구현을 오버라이드 한다.  
+```Iterable```에는 이터레이터를 반환하는 메소드가 2가지 더 있다.
+* grouped
+* sliding
+```scala
+scala> val xs = List(1, 2, 3, 4, 5)
+  xs: List[Int] = List(1, 2, 3, 4, 5)
+  scala> val git = xs grouped 3
+  git: Iterator[List[Int]] = non-empty iterator
+  scala> git.next()
+  res2: List[Int] = List(1, 2, 3)
+  scala> git.next()
+  res3: List[Int] = List(4, 5)
+  scala> val sit = xs sliding 3
+  sit: Iterator[List[Int]] = non-empty iterator
+  scala> sit.next()
+  res4: List[Int] = List(1, 2, 3)
+  scala> sit.next()
+  res5: List[Int] = List(2, 3, 4)
+  scala> sit.next()
+  res6: List[Int] = List(3, 4, 5)
+```
+추가 메소드들은 561p를 참조.
+
+#### Traversable 과 Iterable이 각각 존재하는 이유는 무엇인가?
+ * Traversable 이 있는 이유 중 하나는 때때로 iterator을 구현하는 것보다 foreach 메소드의 구현을 효율적으로 하는 편이 쉬운 경우가 있기 때문이다.
