@@ -180,3 +180,91 @@ scala> val s = collection.mutable.Set(1, 2, 3)
 
 #### 정렬 집합
 SortedSet은 원소를 집합에 추가한 순서와 관계없이, 정렬 순서대로 원소를 순회할 수 있는 집합이다.
+* SortedSet의 기본 표현은 왼쪽 하위 트리에 있는 원소들이 오른쪽 하위 트리에 있는 원소들 보다 더 작아야 한다는 불변조건을 지키는, 순서가 정해진 이진 트리다.
+ * 그러므로 중위순회 만으로 모든 트리 원소를 점점 커지는 순서로 돌려 줄 수 있다.
+ * 스칼라의 immutable.TreeSet 클래스는 red-black tree를 사용해 이런 순서에 대한 불변 조건을 유지하는 동시에 트리의 균형을 유지한다.
+
+빈 트리를 만들려면 원하는 순서를 지정해야만 한다.
+
+```scala
+scala> val myOrdering = Ordering.fromLessThan[String](_ > _)
+  myOrdering: scala.math.Ordering[String] = ...
+```
+이를 사용해 빈 트리 집합을 만들 수 있다.
+```scala
+scala> import scala.collection.immutable.TreeSet
+  import scala.collection.immutable.TreeSet
+  scala> TreeSet.empty(myOrdering)
+  res12: scala.collection.immutable.TreeSet[String] = TreeSet()
+```
+순서를 지정하는 대신 빈 집합의 원소 타입을 지정 할 수도 있다. 그렇게 하면 해당 원소 타입의 기본 순서를 사용한다.
+```scala
+scala> val set = TreeSet.empty[String]
+  set: scala.collection.immutable.TreeSet[String] = TreeSet()
+```
+새 집합을 트리 집합으로부터 만드는 경우, 원래 집합의 순서를 그대로 유지할 것이다.
+```scala
+scala> val numbers = set + ("one", "two", "three", "four")
+  numbers: scala.collection.immutable.TreeSet[String] =
+    TreeSet(four, one, three, two)
+```
+정렬 집합은 원소의 범위도 지원한다. 
+
+#### 비트집합
+비트 집합은 음이 아닌 정수 원소들을 저장하는 집합이다.
+ * 하나 이상의 워드에 비트를 꾸려 넣는 방식으로 구현
+ * 비트집합의 내부 표현은 Long의 배열을 사용한다.
+ * 첫 번째 Long은 0 부터 63까지, 두번째 Long은 64부터 127까지를 처리하는 식의 알고리즘을 사용
+ * 모든 64 비트 Long에 대해 어떤 비트가 1이면 그 비트 위치에 해당하는 값의 원소가 집합에 들어 있고, 0 이면 집합에 없다.
+  * 따라서 비트 집합의 크기는 그 안에 저장한 가장 큰 정수 원소 값에 따라 달라진다.
+ * 작은 원소가 많이 들어 있는 경우 비트 집합은 다른 집합보다 훨씬 작은 공간을 차지한다.
+ * 비트 집합을 사용하면, contains를 사용한 원소 포함 검사나 +=, -=를 사용한 원소 추가나 제거가 아주 효율적이다.
+
+### 맵
+맵은 키와 값의 쌍의 Iterable이다.
+연산은 575p 참조.
+* 맵에대한 추가와 변경 연산은 집합에서와 마찬가지다.
+* 집합처럼 변경 가능한 맵도 +, -, updated 같은 파괴적이지 않은 추가/변경 연산을 제공하지만, 변경 가능 맵을 복사해야 하기 때문에 자주 사용하지는 않는다.
+* 보통 m(key) = value 나 m+=(key -> value) 방식을 사용해 그자리에서 변경. 또는 m put (key, value)라는 변형도 있다.
+* 맵을 캐시로 사용하는 경우 getOrElseUpdate 가 유용하다.
+
+```scala
+scala> def f(x: String) = {
+         println("taking my time."); Thread.sleep(100)
+         x.reverse }
+  f: (x: String)String
+```
+비용이 많이드는 함수f
+
+f에 부수 효과가 없다고 가정하면, 같은 인자로 다시 f를 호출하면 항상 같은 결과가 나올것이다. 그런 경우 f를 사용해 계산한 인자와 결과 값을 맵에 담아두고, f의 인자를 맵의 키에서 찾을 수 없는 경우에만 f를 호출하면 시간을 절약할 수 있다.
+
+```scala
+scala> val cache = collection.mutable.Map[String, String]()
+  cache: scala.collection.mutable.Map[String,String] = Map()
+```
+
+```scala
+scala> def cachedF(s: String) = cache.getOrElseUpdate(s, f(s))
+  cachedF: (s: String)String
+  scala> cachedF("abc")
+  taking my time.
+  res15: String = cba
+  scala> cachedF("abc")
+  res16: String = cba
+```
+
+* 에 대한 인자가 '이름에 의한 호출' 임에 유의하라
+ * 두번째 인자의 값을 쓰는 경우에만 f("abc")를 호출한다
+
+별로로 구현한 코드.
+```scala
+def cachedF(arg: String) = cache get arg match {
+          case Some(result) => result
+          case None =>
+            val result = f(arg)
+            cache(arg) = result
+            result
+}
+```
+
+### 동기화한 집합과 맵
