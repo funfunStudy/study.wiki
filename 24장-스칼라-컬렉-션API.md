@@ -348,3 +348,78 @@ scala> vec
 ```
 위 예제를 보면 update를 호출해도 원래 벡터에는 변화가 없다.
 * 선택과 마찬가지로, 함수적인 벡터 업데이트도 '사실상 상수시간' 이다.
+* 벡터라 빠른 임의 접근 읽기와 빠른 임의 접근 변경 사이에서 균형을 잘 잡고 있기 때문에 변경 불가능한 인덱스가 있는 시퀀스의 기본 구현은 벡터다.
+
+### 변경 불가능한 스택
+후입선출(last in first out) 시쿼스가 필요하다면 stack을 사용할 수 있다.
+* 원소를 넣을 때는 push
+* 원소를 뺄 때는 pop
+* 맨 위의 원소를 빼지는 않고 알아보기만 할 때는 top을 사용한다.
+* 모든 연산은 상수 시간이 걸린다.
+```scala
+scala> val stack = scala.collection.immutable.Stack.empty
+        stack: scala.collection.immutable.Stack[Nothing] = Stack()
+        scala> val hasOne = stack.push(1)
+        hasOne: scala.collection.immutable.Stack[Int] = Stack(1)
+scala> stack
+        res27: scala.collection.immutable.Stack[Nothing] = Stack()
+        scala> hasOne.top
+res28: Int = 1
+scala> hasOne.pop
+        res29: scala.collection.immutable.Stack[Int] = Stack()
+```
+기능상 리스트가 스택을 모두 포함하기 때문에 변경 불가능한 스택을 스칼라에서 사용하는 경우는 드물다
+* push는 :: pop은 tail 과 같다.
+
+### 변경 불가능한 큐
+* 큐는 스택과 비슷하지만 선입 선출이다.
+```scala
+scala> val empty = scala.collection.immutable.Queue[Int]()
+        empty: scala.collection.immutable.Queue[Int] = Queue()
+```
+
+enqueue를 이용하면 변경 불가능한 큐에 원소를 추가 할 수 있다.
+
+```scala
+scala> val has1 = empty.enqueue(1)
+        has1: scala.collection.immutable.Queue[Int] = Queue(1)
+```
+
+여러 원소를 큐에 추가하려면 enqueue에 컬렉션을 넘기면 된다.
+
+```scala
+scala> val has123 = has1.enqueue(List(2, 3))
+        has123: scala.collection.immutable.Queue[Int]
+          = Queue(1, 2, 3)
+```
+
+원소를 큐의 맨 앞에서 제거하려면 deque를 사용하면 된다.
+
+```scala
+scala> val (element, has23) = has123.dequeue
+        element: Int = 1
+        has23: scala.collection.immutable.Queue[Int] = Queue(2, 3)
+```
+
+dequeue는 제거한 원소와 큐의 나머지 부분을 반환한다는 점을 알아두자.
+
+### 범위
+범위range란 간격이 일정한 정수를 순서대로 나열한 시퀀스다.
+* 1,2,3 혹은 5, 8, 11, 14 처럼
+
+```scala
+scala> 1 to 3
+  res30: scala.collection.immutable.Range.Inclusive
+    with scala.collection.immutable.Range.ByOne
+    = Range(1, 2, 3)
+  scala> 5 to 14 by 3
+  res31: scala.collection.immutable.Range
+    = Range(5, 8, 11, 14)
+```
+
+* 미만을 사용하고 싶으면 until을 사용
+
+### 해시 트라이
+해스트라이는 변경 불가능한 집합이나 맵을 효율적으로 구현하는 표준적인 방법이다.
+* 트라이의 표현은 벡터와 비숫하게 32개의 원소나 32개의 하위 트리를 포함하는 노드를 사용하는 트리다.
+* 하지만 선택시 해시코드를 활요한다.
