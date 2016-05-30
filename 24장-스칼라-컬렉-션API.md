@@ -310,3 +310,41 @@ scala> val str = 1 #:: 2 #:: 3 #:: Stream.empty
   * 이는 아직 계산이 이뤄지지 않았기 때문이다.
   * 스트림은 요청을 받으면 그 때 계산을 한다. 따라서 스트림의 toString 메소드는 추가 계산을 요구하지 않도록 주의를 기울인다.
 * 백터
+리스트를 사용하는 알고리즘이 주의 깊게 헤드만을 처리한다면 매우 효율적이다.   
+* 리스트에 헤드에 접근, 추가, 제거하는 데는 상수 시간이 걸린다.
+* 리스트의 뒤쪽에 있는 원소에 접근하거나 이를 변경하는 시간은 리스트의 길이에 선형으로 비례해 길어진다.
+벡터는 스칼라 2.8 부터 생긴 새로운 컬렉션이다.
+* 헤드가 아닌 원소도 효율적으로 접근 할 수 있다.
+* 벡터에 있는 임의의 원소에 접근하려면 아래 정의한 대로 '사실상 상수 시간'이 걸린다.
+* 리스트의 헤드에 접근하거나 배열의 원소를 읽을 경우 보다는 더 큰 상수시간이긴 하지만 그래도 상수 시간이다.
+* 벡터를 사용하는 알고리즘은 시퀀스의 헤드에만 접근하고자 조심할 필요가 없다.
+* 벡터는 여타 시퀀스와 마찬가지로 만들고 변경할 수 있다.
+```scala
+scala> val vec = scala.collection.immutable.Vector.empty
+  vec: scala.collection.immutable.Vector[Nothing] = Vector()
+  scala> val vec2 = vec :+ 1 :+ 2
+  vec2: scala.collection.immutable.Vector[Int] = Vector(1, 2)
+  scala> val vec3 = 100 +: vec2
+  vec3: scala.collection.immutable.Vector[Int]
+    = Vector(100, 1, 2)
+  scala> vec3(0)
+  res23: Int = 100
+```
+* 벡터는 넓고 얕은 트리로 표현한다.
+* 모든 트리 노드에는 32개의 벡터 원소를 넣거나, 32개의 다른 트리 노드를 넣을 수 있다.
+* 원소가 32개 이하인 벡터는 노드 하나로 표현 할 수 있다.
+* 원소가 1024(32*32)개가 될 때까지는 한 번만 간접 노드를 거치면 접근이 가능하다.
+* 2개의 노드를 거치면 2의 15승, 3개의 노드를 거치면 2의 20승 ...일반적인 경우 원소 선택은 최대 5단계 정도의 기본 배열 접근으로 가능하다.
+* 벡터는 변경 불가능하기 때문에 벡터의 원소를 그 자리에서 바꿀 수 없다.
+ * 벡터는 변경 불가능하기 때문에 벡터의 원소를 그 자리에서 바꿀 수 없다.
+ * updated 메소드를 사용해 주어진 벡터와 원소가 단 하나만 다른 새 벡터를 만들 수 있다.
+```scala
+scala> val vec = Vector(1, 2, 3)
+  vec: scala.collection.immutable.Vector[Int] = Vector(1, 2, 3)
+scala> vec updated (2, 4)
+        res24: scala.collection.immutable.Vector[Int] = Vector(1, 2, 4)
+scala> vec
+        res25: scala.collection.immutable.Vector[Int] = Vector(1, 2, 3)
+```
+위 예제를 보면 update를 호출해도 원래 벡터에는 변화가 없다.
+* 선택과 마찬가지로, 함수적인 벡터 업데이트도 '사실상 상수시간' 이다.
