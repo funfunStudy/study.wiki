@@ -294,11 +294,12 @@ import scala.collection.mutable.{Map,
 ### 변경 불가능한 구체적인 컬렉션 클래스
 스칼라가 제공하는 변경 불가능한 구체적인 컬렉션 클래스는 다양하다. 각각은 구현하는 트레이트나 무한한지 여부, 여러 연산의 속도 등이 다르다.
 
-* 리스트
+#### 리스트
  * 리스트는 유한한 변경 불가능한 시퀀스다.
  * head나 tail에 접근하기 위해서는 상수시간이 걸린다.
  * 다른 많은 연산은 선형 시간이 걸린다. 16장과 22장에 자세히 설명
-* 스트림
+
+#### 스트림
  * 스트림은 리스트와 비슷하지만, 원소를 지연 계산한다는 점이 다르다. 이로 인해 스트림은 무한할 수가 있다.
  * 외부에서 요청하는 원소만 계산한다. 그 외에는 리스트와 비슷하다.
  * 리스트를 :: 연산자로 구성하는 반면 스트림은 #::를 사용해 구성한다.
@@ -309,7 +310,8 @@ scala> val str = 1 #:: 2 #:: 3 #:: Stream.empty
  * 이 스트림의 헤드는 1이고 테일은 2와 3이 들어있지만 인터프리터가 테일 부분을 표시하지 않았다.
   * 이는 아직 계산이 이뤄지지 않았기 때문이다.
   * 스트림은 요청을 받으면 그 때 계산을 한다. 따라서 스트림의 toString 메소드는 추가 계산을 요구하지 않도록 주의를 기울인다.
-* 백터
+
+####  백터
 리스트를 사용하는 알고리즘이 주의 깊게 헤드만을 처리한다면 매우 효율적이다.   
 * 리스트에 헤드에 접근, 추가, 제거하는 데는 상수 시간이 걸린다.
 * 리스트의 뒤쪽에 있는 원소에 접근하거나 이를 변경하는 시간은 리스트의 길이에 선형으로 비례해 길어진다.
@@ -350,7 +352,7 @@ scala> vec
 * 선택과 마찬가지로, 함수적인 벡터 업데이트도 '사실상 상수시간' 이다.
 * 벡터라 빠른 임의 접근 읽기와 빠른 임의 접근 변경 사이에서 균형을 잘 잡고 있기 때문에 변경 불가능한 인덱스가 있는 시퀀스의 기본 구현은 벡터다.
 
-### 변경 불가능한 스택
+#### 변경 불가능한 스택
 후입선출(last in first out) 시쿼스가 필요하다면 stack을 사용할 수 있다.
 * 원소를 넣을 때는 push
 * 원소를 뺄 때는 pop
@@ -371,7 +373,7 @@ scala> hasOne.pop
 기능상 리스트가 스택을 모두 포함하기 때문에 변경 불가능한 스택을 스칼라에서 사용하는 경우는 드물다
 * push는 :: pop은 tail 과 같다.
 
-### 변경 불가능한 큐
+#### 변경 불가능한 큐
 * 큐는 스택과 비슷하지만 선입 선출이다.
 ```scala
 scala> val empty = scala.collection.immutable.Queue[Int]()
@@ -403,7 +405,7 @@ scala> val (element, has23) = has123.dequeue
 
 dequeue는 제거한 원소와 큐의 나머지 부분을 반환한다는 점을 알아두자.
 
-### 범위
+#### 범위
 범위range란 간격이 일정한 정수를 순서대로 나열한 시퀀스다.
 * 1,2,3 혹은 5, 8, 11, 14 처럼
 
@@ -419,7 +421,183 @@ scala> 1 to 3
 
 * 미만을 사용하고 싶으면 until을 사용
 
-### 해시 트라이
+#### 해시 트라이
 해스트라이는 변경 불가능한 집합이나 맵을 효율적으로 구현하는 표준적인 방법이다.
 * 트라이의 표현은 벡터와 비숫하게 32개의 원소나 32개의 하위 트리를 포함하는 노드를 사용하는 트리다.
-* 하지만 선택시 해시코드를 활요한다.
+* 하지만 선택시 해시코드를 활용한다.
+* 스칼라에서 맵이나 집합에서는 기본 구현으로 트라이를 사용한다.
+
+#### 적흑 트리
+적흑 트리는 일부 노드는 '빨간색' 일부 노드는 '검은색'으로 표시해둔 균형 2진 트리다.  
+스칼라는 집합과 맵에 대한 내부 표현으로 적흑 트리를 제공한다. 이를 사용하려면 TreeSet이나 TreeMap을 사용해야 한다.
+
+```scala
+scala> val set = collection.immutable.TreeSet.empty[Int]
+        set: scala.collection.immutable.TreeSet[Int] = TreeSet()
+        scala> set + 1 + 3 + 3
+        res33: scala.collection.immutable.TreeSet[Int]
+          = TreeSet(1, 3)
+```
+
+적흑 트리는 스칼라 SortedSet의 표준 구현이기도 하다. 적흑 트리를 사용하면 모든 원소를 정렬 순서대로 방문할 수 있는 효율적인 이터레이터를 만들 수 있기 때문이다.
+
+#### 변경 불가능한 비트 집합
+비트 집합은 작은 정수들의 컬렉션을 그 정수들보다 더 큰 정수의 비트로 표현한다.
+* 예를들어 3,2,0 을 포함하는 비트 집합은 2진수 1101, 즉 10진수 13으로 표현할 수 있다.
+
+내부적으로 비트 집합은 64비트 Long의 배열을 사용한다. 배열의 첫 번째 Long은 0부터 63까지의 정수를 표현하고, 두 번째 Long은 64부터 127까지를 표현하는 식이다
+
+* 비트 집합 연산은 매우 빠르다.
+* 원소 포함 여부 검사는 상수 시간이 걸린다.
+* 원소를 추가하는데 걸리는 시간은 Long의 개수에 선형으로 비례한다.
+
+#### 리스트 맵
+리스트 맵은 키-값 쌍의 연결 리스트로 맵을 표현한다.
+* 일반적으로 리스트 맵에 대한 연산은 전체 리스트를 이터레이션해야 한다.
+* 리스트 맵에 대한 연산은 맵의 크기에 선형으로 비례하는 시간이 걸린다.
+* 표준적인 변경 불가능 맵이 더 빠르기 때문에 스칼라에서 리스트 맵을 사용할 일은 거의 없다.
+* 어떤 이유로든 맵의 첫 원소를 다른 원소들 보다 더 자주 선택해야 하는 방식으로 구성하는 경우에는 사용한다.
+
+### 변경 가능한 구체적인 컬렉션 클래스
+
+#### 배열버퍼
+배옆 버퍼에 대해서는 17.1 에 설명되있다.
+* 배옆버퍼에 대한 대부분의 연산은 배열과 속도가 같다.
+* 각 연산은 단지 내부의 배열을 호출하거나 변경하기 때문이다.
+* 추가로 배열 버퍼는 데이터를 배열 끝에 효율적으로 추가 할 수 있다.
+* 배열 버퍼에 원소를 추가하는데는 상수 분할 상환 시간이 걸린다.
+```scala
+cala> val buf = collection.mutable.ArrayBuffer.empty[Int]
+  buf: scala.collection.mutable.ArrayBuffer[Int]
+    = ArrayBuffer()
+  scala> buf += 1
+  res37: buf.type = ArrayBuffer(1)
+  scala> buf += 10
+  res38: buf.type = ArrayBuffer(1, 10)
+  scala> buf.toArray
+  res39: Array[Int] = Array(1, 10)
+```
+
+#### 리스트버퍼
+리스트버퍼는 배열 버퍼와 비슷하지만 내부에서 배열 대신 연결 리스트를 사용한다는 점이 다르다.
+* 버퍼를 다 구성한 다음에 리스트로 변환할 예정이라면 배열버퍼 대신에 리스트 버퍼를 사용하는게 좋다.
+
+```scala
+scala> val buf = collection.mutable.ListBuffer.empty[Int]
+  buf: scala.collection.mutable.ListBuffer[Int]
+    = ListBuffer()
+  scala> buf += 1
+  res40: buf.type = ListBuffer(1)
+  scala> buf += 10
+  res41: buf.type = ListBuffer(1, 10)
+  scala> buf.toList
+  res42: List[Int] = List(1, 10)
+```
+
+#### 문자열 빌더
+배열 버퍼가 배열을 만들 때 유용하고, 리스트 버퍼가 리스트를 만들때 유용한 것처럼 문자열 빌더는 문자열을 만들 때 유용하다.
+* 문자열 빌더는 기본 네임스페이스에 이미 들어가 있기 때문에 ``` new StringBuilder ```를 사용해 다음과 같이 빌더를 만들 수 있다.
+```scala
+scala> val buf = new StringBuilder
+        buf: StringBuilder = StringBuilder()
+        scala> buf += 'a'
+        res43: buf.type = StringBuilder(a)
+        scala> buf ++= "bcdef"
+        res44: buf.type = StringBuilder(a, b, c, d, e, f)
+        scala> buf.toString
+        res45: String = abcdef
+```
+
+#### 연결 리스트
+연결 리스트는 다음 노드를 가리키는 next 포인터로 서로 연결해둔 노드들로 이뤄진 변경 가능 시퀀스다.
+* 대부분의 언어에서 빈 연결 리스트를 표현하기 위해 null을 사용한다
+ * 하지만 스칼라에서는 사용 불가능하다. 빈 시퀀스일지라도 시퀀스의 모든 메소드를 지원해야 하기 때문이다
+ * 특히 ```LinkedList.empty.isEmpty ``` 는 ```true```를 반환해야지 ```NullPointerException```을 던져서는 안된다.
+* 빈 연결 리스트 대신 next 포인터가 자기 자신을 가리키는 특별한 방법으로 표시한다.
+
+#### 이중 연결 리스트
+DoubleLinkedList는 단일 연결 리스트와 비슷하지만 next 외에 현재 노드의 바로 앞 노드를 가리키는 변경 가능한 필드 prev를 제공한다.
+* 원소삭제가 아주 빠르다.
+
+#### 변경 가능한 리스트
+MutableList는 단일 연결 리스트의 맨 마지막 빈 노드를 가리키는 포인터가 더 들어 있다. 
+* 그로 인해 리스트 뒤에 덧붙이는 연산을 상수 시간에 할 수 있다.
+* 마지막 노드를 찾기 위해 전체 노드를 다 방문할 필요가 없기 때문이다.
+
+#### 큐
+스칼라는 변경 불가능한 큐외에 변경 가능한 큐도 제공한다.
+* 변경 불가능한 큐와 비슷하지만 enqueue 대신 +=나 ++=연산을 사용해 큐에 원소를 덧 붙인다.
+* dequeue 메소드는 큐의 헤드 원소를 제거하고 그 원소를 반환한다.
+```scala
+scala> val queue = new scala.collection.mutable.Queue[String]
+        queue: scala.collection.mutable.Queue[String] = Queue()
+        scala> queue += "a"
+        res46: queue.type = Queue(a)
+        scala> queue ++= List("b", "c")
+        res47: queue.type = Queue(a, b, c)
+scala> queue
+        res48: scala.collection.mutable.Queue[String] = Queue(a, b, c)
+        scala> queue.dequeue
+        res49: String = a
+scala> queue
+        res50: scala.collection.mutable.Queue[String] = Queue(b, c)
+```
+
+#### 배열 시퀀스
+배열 시퀀스는 원소를 내부에서 Array[AnyRef]로 저장하는 구정된 크기의 변경 가능한 시퀀스다
+* 배열과 같은 성능 특성이 필요한데, 원소의 타입도 모르고 실행 시점에 ClassManifest도 없는 상황에서 시퀀스의 제네릭한 인스턴스를 만들 필요가 있따면 보통 ArraySeq를 사용한다.
+
+#### 스택
+변경 가능 스택은 그 자리에서 변경한다는 점을 제외하면 변경 불가능한 버전과 똑같이 동작한다.
+```scala
+scala> val stack = new scala.collection.mutable.Stack[Int]
+        stack: scala.collection.mutable.Stack[Int] = Stack()
+        scala> stack.push(1)
+        res51: stack.type = Stack(1)
+scala> stack
+        res52: scala.collection.mutable.Stack[Int] = Stack(1)
+        scala> stack.push(2)
+        res53: stack.type = Stack(2, 1)
+scala> stack
+        res54: scala.collection.mutable.Stack[Int] = Stack(2, 1)
+        scala> stack.top
+res55: Int = 2
+scala> stack
+        res56: scala.collection.mutable.Stack[Int] = Stack(2, 1)
+        scala> stack.pop
+res57: Int = 2
+scala> stack
+        res58: scala.collection.mutable.Stack[Int] = Stack(1)
+```
+
+#### 배열 스택
+ArrayStack은 변경 가능 스택에 대한 대체 구현이다.
+* ArrayStack은 필요에 따라 크기를 변화시키는 배열을 기반으로 한다.
+* 배열 스택은 인덱스를 사용한 빠른 접근을 제공하며, 일반적인 스택보다 대부분의 연산에서 보통 아주 약간 더 효율적이다.
+
+#### 해시 테이블
+해시 테이블은 원소를 배열에 저장한다. 이때 각 원소의 해시 코드에 따라 그 위치를 결정한다.
+* 해시 테이블에 있는 배열에 이미 같은 해시 코드를 갖는 원소가 없는 한, 해시 테이블에 원소를 추가하는데는 상수 시간만 걸린다.
+* 원소들의 분포가 고르면 해시 테이블은 아주 빠르다.
+* 스칼라의 변경 가능 맵과 변경 가능 집합 타입의 기본 구현은 해시 테이블을 기반으로 한다.
+
+```scala
+scala> val map = collection.mutable.HashMap.empty[Int,String]
+        map: scala.collection.mutable.HashMap[Int,String] = Map()
+        scala> map += (1 -> "make a web site")
+        res59: map.type = Map((1,make a web site))
+        scala> map += (3 -> "profit!")
+        res60: map.type = Map((1,make a web site), (3,profit!))
+        scala> map(1)
+        res61: String = make a web site
+        scala> map contains 2
+        res62: Boolean = false
+```
+해시 테이블에 대한 이터레이션은 어떤 정해진 순서를 따르지 않는다.
+* 이터레이션은 단순히 내부 배열을 있는 그대로 방문할 뿐이다.
+* 이터레이션 순서를 보장해야 한다면 일반 해시 맵이나 집합 대신 연결 해시 맵이나 집합을 사용해야 한다.
+* 연결 해시 맵이나 집합은 일반 해시 맵이나 집합과 같지만, 원소를 추가한 순서대로 각 원소 간의 연결 리스트를 유지한다.
+
+#### 약한 해시맵
+약한 해시 맵은 쓰레기 수집기가 맵 내부에 저장한 키를 따라 방문하지 않는 특별한 종류의 해시 맵이다.
+어떤 키와 그 키에 대응하는 값은 해당 키에 대한 다른 참조가 없다면 맵에서 사라진다.
