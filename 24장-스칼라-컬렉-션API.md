@@ -626,3 +626,91 @@ scala> bits
 ```
 
 ### 배열
+스칼라 컬렉션에서 배열은 특별하다. 어떤 면에서 스칼라 배열은 자바 배열과 일대일로 대응한다.
+* 스칼라 배열 Array[Int]는 자바 int[]로 표현한다. double, string 등 도 동일
+* 동시에 스칼라 배열은 자바 쪽의 같은 배열에 비해 훨씬 많은 기능을 제공한다.
+ 1. 스칼라 배열은 제네릭 할 수 있다. 타입 파라미터나 추상타입 T를 가지고 Array[T]를 만들 수 있다.
+ 2. 스칼라 배열은 스칼라 시퀀스와 호환 가능하다. Array[T]를 Seq[T]가 필요한 곳에 넘길 수 있다.
+```scala
+scala> val a1 = Array(1, 2, 3)
+        a1: Array[Int] = Array(1, 2, 3)
+        scala> val a2 = a1 map (_ * 3)
+        a2: Array[Int] = Array(3, 6, 9)
+scala> val a3 = a2 filter (_ % 2 != 0) a3: Array[Int] = Array(3, 9)
+        scala> a3.reverse
+        res1: Array[Int] = Array(9, 3)
+```
+이런 다른점은 스칼라 2.8 이전과 이후가 다르다. 예전에는 스칼라 컴파일러가 조금 '마술처럼' 필요에 따라 배열을 Seq 객체로 포장하거나 벗겨내는 일을 했다. 이를 박싱, 언박싱 이라 부른다.  
+이 과정은 매우 복잡했지만 2.8에서 개선을 많이 했다.
+596p~600p 까지 참조
+
+### 문자열
+배열과 마찬가지로 문자열 자체가 시퀀스는 아니다. 하지만 이들도 시퀀스로 변환할 수 있고 모든 시퀀스 연산을 지원한다.
+```scala
+scala> val str = "hello"
+  str: java.lang.String = hello
+  scala> str.reverse
+  res6: String = olleh
+  scala> str.map(_.toUpper)
+  res7: String = HELLO
+  scala> str drop 3
+  res8: String = lo
+  scala> str slice (1, 4)
+  res9: String = ell
+  scala> val s: Seq[Char] = str
+  s: Seq[Char] = WrappedString(h, e, l, l, o)
+```
+이런 연산은 두 가지 암시변환을 통해 지원한다.
+
+### 성능 특성
+602p 참조
+
+### 동일성
+컬렉션 라이브러리는 동일성과 해시에 대해 한결같은 접근 방법을 취한다. 
+* 기본적으로 컬렉션을 집합, 맵, 시퀀스로 구분하는것이다.
+* 다른 범주에 속하는 컬렉션은 언제나 같지 않다.
+ * Set(1,2,3)은 List(1,2,3)과 같지 않다.
+* 반대로 같은 범주에 속한 두 컬렉션이 포함하는 원소가 모두 같으면 두 컬렉션은 서로 같으며 그 역도 성립한다.
+ * 다만 시퀀스의 경우는 원소도 같고 순서도 같아야 한다
+ * List(1,2,3) === Vector(1,2,3,)이고 HashSet(1,2) == TreSet(2,1)이다.
+동일성의 관점에서 볼 때 컬렉션이 변경 가능한지 여부는 중요하지 않다.
+* 변경 가능 컬렉션의 경우 동일성은 비교가 진행된 시점에 컬렉션 안에 있는 원소에 따라 결정된다.
+ * 변경 가능한 컬렉션은 원소를 추가하거나 삭제함에 따라, 각기 다른 시점에 각기 다른 컬렉션과 같을 수 있다는 뜻이다.
+```scala
+scala> import collection.mutable.{HashMap, ArrayBuffer}
+  import collection.mutable.{HashMap, ArrayBuffer}
+  scala> val buf = ArrayBuffer(1, 2, 3)
+  buf: scala.collection.mutable.ArrayBuffer[Int] =
+  ArrayBuffer(1, 2, 3)
+  scala> val map = HashMap(buf -> 3)
+  map: scala.collection.mutable.HashMap[scala.collection.
+  mutable.ArrayBuffer[Int],Int] = Map((ArrayBuffer(1, 2, 3),3))
+  scala> map(buf)
+res13: Int = 3
+  scala> buf(0) += 1
+  scala> map(buf)
+  java.util.NoSuchElementException: key not found:
+    ArrayBuffer(2, 2, 3)
+```
+마지막 줄의 선택은 대부분 실페할 텐데, 이유는 배열xs의 해시 코드가 끝에서 두 번째 줄의 변경으로 인해 바뀔 수 있기 때문이다.
+
+### 뷰
+컬렉션에서는 새로운 컬렉션을 만들 수 있는 메소드가 꽤 많이 들어 있다.
+ * map, filter, ++ 등이 있다. 이런 메소드를 변환기라 부른다.
+
+변환기 구현은 엄격하거나 엄격하지 않은 2가지 방식이 있다.
+* 엄격한 변환기는 새 컬렉션에 모든 원소를다 집어 넣는다.
+* 엄격하지 않은 변환기는 결과 컬렉션에 대한 프록시만을 만들고 원소는 요청이 있을 때 만들어 낸다.
+```scala
+//엄격하지 않은 변환기 예
+def lazyMap[T, U](coll: Iterable[T], f: T => U) =
+    new Iterable[U] {
+      def iterator = coll.iterator map f
+    }
+```
+
+lazyMap이 주어진 컬렉션 coll의 모든 원소를 방문하지 않으면서 새 Iterable을 내놓는다는 점에 유의하자. 대신에 새 컬렉션 이터레이터의 원소에 피룡할 때마다 함수 f를 적용한다.
+
+스칼라 컬렉션의 변환기는 Stream의 메소드들을 제외하고는 기본적으로 모두 엄격하다. Stream은 모든 메소드를 게으르게 구현한다.  
+하지만 모든 컬렉션을 엄격하게 만들거나 반대로 되돌리는 체계적인 방법은 컬렉션 뷰를 바탕으로 한다.
+* 뷰는 어떤 기반 컬렉션을 표현하면서, 모든 변환기를 게으르게 구현하는 특별한 종류의 컬렉션이다.
