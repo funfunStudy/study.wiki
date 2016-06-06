@@ -738,4 +738,125 @@ scala> val vv = v.view
   vv: scala.collection.SeqView[Int,Vector[Int]] =
     SeqView(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
 ```
-v.view 호출은 SeqView, 즉 필요에 따라 계산하는 Seq를 반환한다. SeqView 타입에는 타입 파라미터가 둘 있다. 첫 번째 타입 파라미터 Int는 뷰의 원시 타입을 의미하고, 두 번째인 Vector[Int]는 뷰를 강제로 엄격한 컬렉션으로 만들 때 사용할 타입 생성자를 보여준다.
+v.view 호출은 SeqView, 즉 필요에 따라 계산하는 Seq를 반환한다. SeqView 타입에는 타입 파라미터가 둘 있다. 첫 번째 타입 파라미터 Int는 뷰의 원소 타입을 의미하고, 두 번째인 Vector[Int]는 뷰를 강제로 엄격한 컬렉션으로 만들 때 사용할 타입 생성자를 보여준다. 첫 map을 뷰에 적용하고 나면 다음과 같은 결과를 얻는다.
+```scala
+scala> vv map (_ + 1)
+  res13: scala.collection.SeqView[Int,Seq[_]] = SeqViewM(...)
+```
+map의 결과는 SeqViewM(...)을 출력하는 값이다. 이 값은 근본적으로 벡터 v에 함수 ( _ +1 ) 을 가지고 map을 적용해야 한다는 사실을 감싸는 객체다. map을 적용하라고 요청받기 전까지는 실제로 적용하지 않는다. SeqView 뒤에 M은 뷰에 map 연산을 넣어 뒀음을 의미한다. S는 지연(slice), R은 지연(reverse)이다.
+```scala
+scala> res13 map (_ * 2)
+  res14: scala.collection.SeqView[Int,Seq[_]] = SeqViewMM(...)
+```
+이렇게 두 맵 연산을 감싼 SeqView를 얻었다. 따라서 M이 2개 들어가는 SeqViewMM(...) 을 표시한다.마지막으로 최종 결과를 강제로 계산하면 다음과 같다.
+```scala
+scala> res14.force
+  res15: Seq[Int] = Vector(4, 6, 8, 10, 12, 14, 16, 18, 20, 22)
+```
+force 연산을 실행 하면서 저장했떤 두 함수를 모두 적용하고, 새 벡터를 만든다. 이런 방식을 사용하기 때문에, 중간 데이터 구조가 필요 없다. 
+특이점이 있다면 타입이 Vetor가 아니라 seq라는 것이다. 
+첫 지연 map 호출이 끝나자 마자, 결과의 정적인 타입이 SeqView[Int, seq[]]였음을 알 수 있다. 모든 구체적인 클래스마다 뷰를 구현하면 코드의 양이 꽤 많기 때문에 스칼라 컬렉션 라이브러리는 보통 개별 구현이 아닌 일반적인 컬렉션 타입에 대한 뷰만을 제공한다.
+
+뷰는 효율과 모듈화를 잘 조화시켜주는 강력한 도구다. 하지만 지연 계싼의 여러 양상에 복잡하게 얽히지 않기 위해서는 뷰를 두 가지 상황에서만 사용하도록 제한 할 필요가 있다. 즉 부수 효과가 없는 컬렉션 변환을 사용하는 완전히 함수적인 코드에서 뷰를 사용하거나, 모든 변경을 명시적으로 수행하는 변경 가능 컬렉션 에서만 뷰를 사용해야 한다.
+
+### 이터레이터
+이터레이터는 컬렉션이 아니다, 하지만 컬렉션의 원소에 하나씩 접근 할 수 있는 수단이다.
+```scala
+while (it.hasNext)
+    println(it.next())
+```
+스칼라 이터레이터는 Traversable, Iterable, Seq에 있는 대부분의 메소드도 제공한다.
+```scala
+ for (elem <- it) println(elem)
+```
+이터레이터의 foreach와  컬렉션의 같은 메소드 사이에는 중요한 차이가 있다. 이터레이터의 경우 foreach를 수행하고 나면 이터레이터의 위치는 맨 마지막 원소 다음이다. 반면 컬렉션에 대해 foreach 롤 호출한다고 해도 컬렉션의 원소 개수는 그대로다. foreach 외에도 실행하면 맨 마지막으로 위치를 옮긴다는 특성은 변하지 않는다.연사은 613p참조
+
+#### 버퍼 이터레이터
+이터레이터의 일부를 '미리보기' 할 수 있으면 좋은 경우가 있다. 예를들어 문자열 중에 빈 문자열들을 제외한다고 가정을 하자.
+```scala
+// This won’t work
+  def skipEmptyWordsNOT(it: Iterator[String]) {
+    while (it.next().isEmpty) {}
+}
+```
+코드를 자세히보면 첫번째 문자가 비어있는지 없는지 확인하지 않고 바로 지나쳐 버린다. 이런 경우 BufferedIterator 트레이트의 인스턴스인 버퍼가 있는 이터레이터를 사용하는 것이다. BufferedIterator는 Iterator의 서브트레이트다. BufferedIterator는 head라는 메소드를 더 제공한다. head를 호출하면 이터레이터의 첫 원소를 반환하지만, 위치는 변경하지 않는다.
+```scala
+def skipEmptyWords(it: BufferedIterator[String]) =
+    while (it.head.isEmpty) { it.next() }
+```
+모든 이터레이터는 buffered 메소드를 호출해서 버퍼 이터레이터로 바꿀 수 있다.
+```scala
+scala> val it = Iterator(1, 2, 3, 4)
+  it: Iterator[Int] = non-empty iterator
+  scala> val bit = it.buffered
+  bit: java.lang.Object with scala.collection.
+    BufferedIterator[Int] = non-empty iterator
+  scala> bit.head
+res10: Int = 1
+  scala> bit.next()
+res11: Int = 1
+  scala> bit.next()
+res11: Int = 2
+```
+
+### 컬렉션 밑바닥부터 만들기
+일반적인 컬렉션 선언
+```scala
+Traversable()
+List()
+List(1.0, 2.0)
+Vector(1.0, 2.0)
+Iterator(1, 2, 3)
+Set(dog, cat, bird)
+HashSet(dog, cat, bird)
+Map('a' -> 7, 'b' -> 0)
+```
+```scala
+List.apply(1.0, 2.0)
+```
+내부적으로는 각 객체의 apply를 호출한다. 이것은 실제로 클래스의 동반 객체의 apply메소드를 호출하는 것이다. 스칼라 라이브러리의 모든 컬렉션 클래스에는 이런 apply 메소드가 있는 동반 객체가 함께 있다. 컬렉션이 실제 List, Stream, Vector 등의 구체적인 클래스 이거나 Seq, Set, Traserable 등의 트레이트이거나 모두 이를 제공한다. 후자의 경우 apply를 호출하면 해당 트레이트에 대한 디폴트 구현을 만든다.
+```scala
+scala> List(1, 2, 3)
+  res17: List[Int] = List(1, 2, 3)
+  scala> Traversable(1, 2, 3)
+  res18: Traversable[Int] = List(1, 2, 3)
+  scala> mutable.Traversable(1, 2, 3)
+  res19: scala.collection.mutable.Traversable[Int] =
+    ArrayBuffer(1, 2, 3)
+```
+apply 외에 모든 컬렉션 동반 객체에는 empty도 들어 있다. 이 메소드는 빈 컬렉션을 반환한다. 예를들어 List() 대신 List.empty를 Map() 대신 Map.empty를 사용할 수 있다. Seq 트레이트의 자손도 역시 동반 객체를 통해 팩토리 연산을 제공한다. 620p 참조
+
+### 자바와 스칼라 컬렉션 변환
+스칼라와 마찬가지로 자바도 풍부한 컬렉션 라이브러리를 제공한다. 이 둘 사이에는 유사한 점이 많다. 두 라이브러리 모두 이터레이터, 이터러블, 집합, 맵, 시퀀스가 들어 있다. 중요한 차이라면 스칼라 라이브러리는 변하지 않는 컬렉션을 많이 강조하며, 한 컬렉션을 새로운 것으로 변환하는 많은 연산을 제공한다.
+스칼라에서 자바, 자바에서 스칼라로 변환해야 되는 경우가 있다. 스칼라가 대부분의 컬렉션에 대한 암시 변환을 JavaConversions 객체에 제공하기 때문에 매위 쉽게 변환 가능하다.
+```scala
+Iterator ⇔ java.util.Iterator
+Iterator ⇔ java.util.Enumeration
+Iterable ⇔ java.lang.Iterable
+Iterable ⇔ java.util.Collection
+mutable.Buffer ⇔ java.util.List
+mutable.Set ⇔ java.util.Set 
+mutable.Map ⇔ java.util.Map
+```
+이런 변환을 사용하려면 
+```scala
+scala> import collection.JavaConversions._
+  import collection.JavaConversions._
+```
+```scala
+scala> import collection.mutable._
+        import collection.mutable._
+        scala> val jul: java.util.List[Int] = ArrayBuffer(1, 2, 3)
+        jul: java.util.List[Int] = [1, 2, 3]
+        scala> val buf: Seq[Int] = jul
+        buf: scala.collection.mutable.Seq[Int] = ArrayBuffer(1, 2, 3)
+        scala> val m: java.util.Map[String, Int] =
+                  HashMap("abc" -> 1, "hello" -> 2)
+        m: java.util.Map[String,Int] = {hello=2, abc=1}
+```
+내부적으로 이런 변환은 모든 연산을 하부의 컬렉션 객체에 전달하는 '래퍼'객체를 만든다. 따라서 컬렉션을 자바나 스칼라 사이에 복사하는 일은 없다. 재미있는 특징으로는 자바 타입을 스칼라 타입으로 변환한 다음 다시 그 스칼라 타입을 원래 자바 타입과 같은 타입으로 변환하는 왕복 변환을 진행한다면, 원래 시작했던 원래의 컬렉션을 그대로 얻을 수 있다는 사실이다.
+
+### 스칼라 2.7 코드를 2.8 이후로 마이그레이션 하기
+스칼라 2.7에서 작성한 기존 코드를 새로운 컬렉션으로 변환하는 것은 거의 자동으로 가능하다.
+
+2.7에서는 사용 가능했지만 2.8에서 사용 금지된 기능을 사용 할 경우 마이그레이션 경고를 띄워준다.
