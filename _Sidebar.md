@@ -30,8 +30,8 @@
  * [타입 파라미터화](https://github.com/funfunStudy/study/wiki/19%EC%9E%A5%20%ED%83%80%EC%9E%85%20%ED%8C%8C%EB%9D%BC%EB%AF%B8%ED%84%B0%ED%99%94)
  * [추상 멤버](https://github.com/funfunStudy/study/wiki/20%EC%9E%A5%20%EC%B6%94%EC%83%81%EB%A9%A4%EB%B2%84)
  * [암시적 변환과 암시적 파라미터
-(김경국)](https://github.com/funfunStudy/study/wiki/21장 암시적 변환과 암시적 파라미터
+](https://github.com/funfunStudy/study/wiki/21장 암시적 변환과 암시적 파라미터
 )
- * [리스트 구현(길민희)](https://github.com/funfunStudy/study/wiki/22장 리스트 구현)
- * [for 표현식 다시보기(이형석)](https://github.com/funfunStudy/study/wiki/23장 for 표현식 다시보기)
- * [스칼라 컬렉 션API(우명인)](https://github.com/funfunStudy/study/wiki/24장 스칼라 컬렉 션API)
+ * [리스트 구현](https://github.com/funfunStudy/study/wiki/22장 리스트 구현)
+ * [for 표현식 다시보기](https://github.com/funfunStudy/study/wiki/23장 for 표현식 다시보기)
+ * [스칼라 컬렉 션API](https://github.com/funfunStudy/study/wiki/24장 스칼라 컬렉 션API)
