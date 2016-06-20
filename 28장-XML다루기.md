@@ -61,3 +61,36 @@ scala> <a> {"hello"+", world"} </a>
 res1: scala.xml.Elem = <a> hello, world </a>
 ```
 중괄호 안에는 임의의 스칼라 문장을 넣을 수 있다. 심지어 추가 XML 리터럴도 넣을 수 있다. 따라서 수준이 깊어지면서 코드가 XML과 일반 스칼라 코드를 넘나들 수 있다.
+```scala
+scala> val yearMade = 1955
+yearMade: Int = 1955
+scala> <a> { if (yearMade < 2000) <old>{yearMade}</old>
+else xml.NodeSeq.Empty }
+</a>
+res2: scala.xml.Elem =
+<a> <old>1955</
+```
+중괄호 안의 코드를 계산한 결과과 XML노드나 XML 노드의 시퀀스이면, 그 노드를 그대로 삽입한다. 아무것도 없음은 xml.NodeSeq,Empty를 사용한다.
+
+중괄호 이스케이프 안의 식 결과가 XML노드가 아닐 수도 있다. 내부 식은 계싼 결과 어떤 스칼라 값이든 될 수 있다. 그런 경우, 결과를 문자열로 변환해 텍스트 노드에 담아서 추가한다.
+```scala
+scala> <a> {3 + 4} </a>
+res3: scala.xml.Elem = <a> 7 </a>
+```
+
+<, >, & 문자는 이스케이프한다. 노드를 다시 출력해보면 알 수 있다.
+```scala
+scala> <a> {"</a>potential security hole<a>"} </a>
+res4: scala.xml.Elem = <a> &lt;/a&gt;potential security
+hole&lt;a&gt; </a>
+```
+
+반면, 저 수준 문자열 연산을 사용해 XML을 만들면 문제가 발생한다.
+```scala
+scala> "<a>" + "</a>potential security hole<a>" + "</a>"
+res5: java.lang.String = <a></a>potential security
+hole<a></a>
+```
+사용자가 추가한 문자열 안에 XML 태그 </a> 와 <a>가 들어 있었다. 이런 동작은 프로그램을 맨 청므 작성한 사람을 놀라게 할 것이다. 의도한<a> 엘리먼트 내부 영역을 벗어난 위치의 XML 트리에 사용자가 영향을 끼칠 수 있기 때문이다. 이런 종류의 문제를 막기 위해서는 항상 문자열을 사용하지 않고, XML 리터럴을 사용해 XML을 만들어야 한다.
+
+### 직렬화
