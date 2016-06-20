@@ -94,3 +94,103 @@ hole<a></a>
 사용자가 추가한 문자열 안에 XML 태그 </a> 와 <a>가 들어 있었다. 이런 동작은 프로그램을 맨 청므 작성한 사람을 놀라게 할 것이다. 의도한<a> 엘리먼트 내부 영역을 벗어난 위치의 XML 트리에 사용자가 영향을 끼칠 수 있기 때문이다. 이런 종류의 문제를 막기 위해서는 항상 문자열을 사용하지 않고, XML 리터럴을 사용해 XML을 만들어야 한다.
 
 ### 직렬화
+```scala
+abstract class CCTherm {
+val description: String
+val yearMade: Int
+val dateObtained: String
+val bookPrice: Int // in US cents
+val purchasePrice: Int // in US cents
+val condition: Int // 1 to 10
+override def toString = description
+}
+```
+이 클래스를 XML로 바꾸려면
+```scala
+abstract class CCTherm {
+...
+def toXML =
+<cctherm>
+<description>{description}</description>
+<yearMade>{yearMade}</yearMade>
+<dateObtained>{dateObtained}</dateObtained>
+<bookPrice>{bookPrice}</bookPrice>
+<purchasePrice>{purchasePrice}</purchasePrice>
+<condition>{condition}</condition>
+</cctherm>
+}
+```
+사용 결과
+```scala
+scala> val therm = new CCTherm {
+val description = "hot dog #5"
+val yearMade = 1952
+val dateObtained = "March 14, 2006"
+val bookPrice = 2199
+val purchasePrice = 500
+val condition = 9
+}
+therm: CCTherm = hot dog #5
+scala> therm.toXML
+res6: scala.xml.Elem =
+<cctherm>
+<description>hot dog #5</description>
+<yearMade>1952</yearMade>
+<dateObtained>March 14, 2006</dateObtained>
+<bookPrice>2199</bookPrice>
+<purchasePrice>500</purchasePrice>
+<condition>9</condition>
+</cctherm>
+```
+
+### XML 분석
+XML 클래스가 제공하는 메소드 중에, 특별히 알아둬야 할 메소드가 세 가지 있다. 이들을 사용하면 스칼라가 XML을 내부적으로 어떻게 표현하는가에 대해 그렇게 많이 고민하지 않고도 XML을 분석할 수 있다. 이런 메소드는 XML 처리를 위한 XPath 언어를 기반으로 한다.
+
+#### 텍스트 추출
+XML 노드의 text메소드를 호출하면 그 노드 안의 모든 텍스를 가져올 수 있다. 이때 엘리먼트 태그는 제외하고 가져온다.
+```scala
+scala> <a>Sounds <tag/> good</a>.text
+res8: String = Sounds good
+```
+
+인코딩한 문자들은 자동으로 디코딩해 가져온다.
+```scala
+scala> <a> input ---&gt; output </a>.text
+res9: String = input ---> output
+```
+
+#### 하위 엘리먼트 추출
+태그이름으로 하위 엘리먼트를 검색하고 싶다면, \에 태그 이름을 넘기기만 하면 된다.
+```scala
+scala> <a><b><c>hello</c></b></a> \ "b"
+res10: scala.xml.NodeSeq = <b><c>hello</c></b>
+```
+
+\ 연산자 대신 \\ 연산자를 사용하면 '깊은 검색'을 통해 하위의 하위 엘리먼트 등도 가져올 수 있다.
+```scala
+scala> <a><b><c>hello</c></b></a> \ "c"
+res11: scala.xml.NodeSeq =
+scala> <a><b><c>hello</c></b></a> \\ "c"
+res12: scala.xml.NodeSeq = <c>hello</c>
+scala> <a><b><c>hello</c></b></a> \ "a"
+res13: scala.xml.NodeSeq =
+scala> <a><b><c>hello</c></b></a> \\ "a"
+res14: scala.xml.NodeSeq = <a><b><c>hello</c></b></a>
+```
+
+#### 애트리뷰트 추출
+태그의 애트리뷰트를 \ 메소드를 사용해 가져올 수 있다. 다만, 애트리뷰트 이름 앞에 @ 를 붙여야 한다.
+```scala
+scala> val joe = <employee
+name="Joe"
+rank="code monkey"
+serial="123"/>
+joe: scala.xml.Elem = <employee rank="code monkey" name="Joe"
+serial="123"></employee>
+scala> joe \ "@name"
+res15: scala.xml.NodeSeq = Joe
+scala> joe \ "@serial"
+res16: scala.xml.NodeSeq = 123
+```
+
+### 역 직렬화
