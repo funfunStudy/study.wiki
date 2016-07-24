@@ -1,3 +1,4 @@
+# 함수형 프로그래밍을 익히기 위한 Scala 공부
 * [확장가능한 언어](github.com/funfunStudy/study/wiki/pic-1)
 * [scala 첫걸음](https://github.com/funfunStudy/study/wiki/scala-%EC%B2%AB%EA%B1%B8%EC%9D%8C)
 * [두번째 걸음](https://github.com/funfunStudy/study/wiki/scala-%EB%91%90-%EB%B2%88%EC%A7%B8-%EA%B1%B8%EC%9D%8C)
