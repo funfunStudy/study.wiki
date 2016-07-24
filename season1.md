@@ -4,7 +4,7 @@
 * [클래스와 객체](https://github.com/funfunStudy/study/wiki/4장-클래스와-객체)
 * [기본 타입과 연산](https://github.com/funfunStudy/study/wiki/5장-기본-타입과-연산)
 * [함수형 객체](https://github.com/funfunStudy/study/wiki/6%EC%9E%A5-%ED%95%A8%EC%88%98%ED%98%95-%EA%B0%9D%EC%B2%B4)
- * [내장 제어 구문](https://github.com/funfunStudy/study/wiki/7%EC%9E%A5-%EB%82%B4%EC%9E%A5-%EC%A0%9C%EC%96%B4-%EA%B5%AC%EB%AC%B8)
+* [내장 제어 구문](https://github.com/funfunStudy/study/wiki/7%EC%9E%A5-%EB%82%B4%EC%9E%A5-%EC%A0%9C%EC%96%B4-%EA%B5%AC%EB%AC%B8)
 * [함수와 클로저](https://github.com/funfunStudy/study/wiki/8%EC%9E%A5-%ED%95%A8%EC%88%98%EC%99%80-%ED%81%B4%EB%A1%9C%EC%A0%80)
 * [흐름 제어 추상화](https://github.com/funfunStudy/study/wiki/9%EC%9E%A5-%ED%9D%90%EB%A6%84%EC%A0%9C%EC%96%B4-%EC%B6%94%EC%83%81%ED%99%94)
 * [상속과 구성](https://github.com/funfunStudy/study/wiki/10%EC%9E%A5-%EC%83%81%EC%86%8D%EA%B3%BC-%EA%B5%AC%EC%84%B1)
