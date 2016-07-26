@@ -1,4 +1,4 @@
-
+* 참고 : [단언문과 단위 테스트] (https://github.com/funfunStudy/study/wiki/14%EC%9E%A5-%EB%8B%A8%EC%96%B8%EB%AC%B8%EA%B3%BC-%EB%8B%A8%EC%9C%84-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 
 * TDD(Test-Driven Development) : 테스트 자체에 집중하여 개발 
 * BDD(Behaviour-Driven Development) : 비지니스 요구사항에 집중하여 개발 
