@@ -29,9 +29,10 @@
  * FreeSpec 
  
   	
-* 간단하게 코틀린으로 테스트 코드 작성
+* 함수형 언어로 테스트 코드를 짜게 되었을 경우 효율성 
  * https://speakerdeck.com/jakewharton/testing-robots-kotlin-night-may-2016 
 
  
 * Android Espresso
  * http://www.vogella.com/tutorials/AndroidTestingEspresso/article.html  
+ * https://google.github.io/android-testing-support-library/docs/espresso/
