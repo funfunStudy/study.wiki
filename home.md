@@ -10,6 +10,7 @@
 * [스칼라로 전환](http://blog.seoh.xyz/2015/01/18/transitioning-to-scala/)
 * [스칼라 레벨가이드](http://www.scala-lang.org/old/node/8610)
 * [awesome-scala](https://github.com/lauris/awesome-scala)
+* [함수적사고 영문 pdf](https://files.slack.com/files-pri/T0SEZDW8K-F1V3ACRKP/functional_thinking.pdf)
 
 ## 진행상황
 * [Season2 - 함수형 프로그래밍에 대해서 - 2016.07.26 ~ ](https://github.com/funfunStudy/study/wiki/season2)
