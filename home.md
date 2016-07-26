@@ -12,5 +12,5 @@
 * [awesome-scala](https://github.com/lauris/awesome-scala)
 
 ## 진행상황
-* [Season2 - 함수형 프로그래밍에 대해서](https://github.com/funfunStudy/study/wiki/season2)
-* [Season1 - 함수형 프로그래밍을 익히기 위한 Scala 공부 (2016-03-15 ~ 2016-07-20)](https://github.com/funfunStudy/study/wiki/season1)
+* [Season2 - 함수형 프로그래밍에 대해서 - 2016.07.26 ~ ](https://github.com/funfunStudy/study/wiki/season2)
+* [Season1 - 함수형 프로그래밍을 익히기 위한 Scala 공부 - 2016.03.15 ~ 2016.07.20](https://github.com/funfunStudy/study/wiki/season1)
