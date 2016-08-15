@@ -1,18 +1,403 @@
 # 순수함수 (Pure Function)
 > 함수는 주어진 입력으로 계산하는 것 이외에 프로그램의 실행에 영향을 미치지 않아야 하며, 이를 부수 효과(side effect)가 없어야 한다고 합니다. 이러한 함수를 순수 함수라고 합니다. 
-> * (부수효과 : 인자로 전달된 객체 필드를 건드는 일)
 > 이해하기 쉽습니다.
 > 함수의 정확성을 증명하기 쉽습니다.
 * 순수 함수는 참조 투명성을 보장합니다. 입력값이 같다면 결과값도 항상 같습니다. 
 * 다중 쓰레드에서 실행되기 위해 쉽게 재배치 되며 순서를 변경할 수 있습니다. 그로 인해 멀티코어 프로세서에서 동시성 프로그래밍에 사용하기 쉽습니다.
 
 * 입력에 따라 출력이 달라진다. 
+``` java
+package chapter3;
 
+import java.util.ArrayList;
+import java.util.List;
+
+public class Customer {
+    // 모든 고객 정보리스트
+    static public ArrayList<Customer> allCustomers = new ArrayList<Customer>();
+    public Integer id = 0;
+    public String name = "";
+    public String address = "";
+    public String state = "";
+    public String primaryContact = "";
+    public String domain = "";
+    public Boolean enabled = true;
+    public Contract contract;
+
+    public Customer() {
+    }
+
+    /**
+     * 초기화
+     */
+    static {
+        for (int i = 0; i < 10; i++) {
+            Customer customer = new Customer();
+            customer.name = "name : " + i;
+            customer.address = "address : " + i;
+            customer.state = "state : " + i;
+            customer.primaryContact = "primaryContact : " + i;
+            customer.domain = "domain : " + i;
+            customer.enabled = i % 2 == 0;
+            allCustomers.add(customer);
+        }
+    }
+
+    public Customer setCustomerId(Integer customer_id) {
+        this.id = customer_id;
+        return this;
+    }
+
+    public Customer setName(String name) {
+        this.name = name;
+        return this;
+    }
+
+    public Customer setState(String state) {
+        this.state = state;
+        return this;
+    }
+
+    public Customer setDomain(String domain) {
+        this.domain = domain;
+        return this;
+    }
+
+    public Customer setEnabled(Boolean enabled) {
+        this.enabled = enabled;
+        return this;
+    }
+
+    public Customer setContract(Contract contract) {
+        this.contract = contract;
+        return this;
+    }
+
+    /**
+     * 고객정보를 가지고오는 정보 클래스
+     */
+    public static List<String> getEnabledCustomerAddresses() {
+        return getEnabledCustomerField(new Function1<Customer, String>() {
+            public String call(Customer customer) {
+                return customer.address;
+            }
+        });
+    }
+
+    public static List<String> getEnabledCustomerNames() {
+        return getEnabledCustomerField(new Function1<Customer, String>() {
+            public String call(Customer customer) {
+                return customer.name;
+            }
+        });
+    }
+
+    public static List<String> getEnabledCustomerStates() {
+        return getEnabledCustomerField(new Function1<Customer, String>() {
+            public String call(Customer customer) {
+                return customer.state;
+            }
+        });
+    }
+
+    public static List<String> getEnabledCustomerPrimaryContacts() {
+        return getEnabledCustomerField(new Function1<Customer, String>() {
+            public String call(Customer customer) {
+                return customer.primaryContact;
+            }
+        });
+    }
+
+    public static List<String> getEnabledCustomerDomains() {
+        return getEnabledCustomerField(new Function1<Customer, String>() {
+            public String call(Customer customer) {
+                return customer.domain;
+            }
+        });
+    }
+
+    public static <B> List<B> getEnabledCustomerField(Function1<Customer, B> func) {
+        ArrayList<B> outList = new ArrayList<B>();
+        for (Customer customer : Customer.allCustomers) {
+            if (customer.enabled) {
+                outList.add(func.call(customer));
+            }
+        }
+        return outList;
+    }
+
+    /**
+     * id에 해당하는 고객이 존재하면 반환하고, 그렇지 않으면 null을 반환하는 간단한 메소드
+     *
+     * @param customer_id
+     * @return
+     */
+    public static Customer getCustomerById(Integer customer_id) {
+        for (Customer customer : Customer.allCustomers) {
+            if (customer.id == customer_id) {
+                return customer;
+            }
+        }
+        // 이걸 대체 무슨 의미로 받아들여야 할까요?
+        //  - 에러인가? 못찾았다는 것인가?
+        return null;
+    }
+
+    /**
+     * 프로그램 오류는 아닌데도 호출자에게 ‘고객을 찾지 못했으니 예외를 던지는 거 야’라고 말하는 건 좀 이상하므로 위의 getCustomerById 보완
+     *
+     * @param customer_id
+     * @return
+     */
+    public static ArrayList<Customer> getCustomerListById(Integer customer_id) {
+        ArrayList<Customer> outList = new ArrayList<Customer>();
+        for (Customer customer : Customer.allCustomers) {
+            if (customer.id == customer_id) {
+                outList.add(customer);
+            }
+        }
+        return outList;
+    }
+
+    /**
+     * 일급함수이지만 순수함수는 아니다. 참조된 allCustomers값에 의해서 변경될 소지가 있기 때문이다
+     *
+     * @param func
+     * @return
+     */
+    public static ArrayList<Customer> filter(Function1<Customer, Boolean> func) {
+        ArrayList<Customer> outList = new ArrayList<Customer>();
+        for (Customer customer : Customer.allCustomers) {
+            if (func.call(customer)) {
+                outList.add(customer);
+            }
+        }
+        return outList;
+    }
+
+    /**
+     * filter 메소드를 이용해서 getCustomerListById 개선한 메소드
+     * 함수를 더 작은 순수 함수들로 나누어 작성하면 코드의 전반적인 기능을 잘 이해하고 파악하는 데 도움이 될 수 있음
+     *
+     * @param customer_id
+     * @return
+     */
+    public static ArrayList<Customer> getCustomerListFilterById(final Integer customer_id) {
+        return Customer.filter(new Function1<Customer, Boolean>() {
+            public Boolean call(Customer customer) {
+                return customer.id == customer_id;
+            }
+        });
+    }
+
+    /**
+     *
+     * @param function1
+     * @param function2
+     * @param <B>
+     * @return
+     */
+    public static <B> List<B> getField(Function1<Customer, Boolean> function1, Function1<Customer, B> function2) {
+        ArrayList<B> outList = new ArrayList<B>();
+        for (Customer customer : Customer.filter(function1)) {
+            outList.add(function2.call(customer));
+        }
+        return outList;
+    }
+
+    // 테스트
+    public static void main(String[] args) {
+        List<String> addresses = getEnabledCustomerAddresses();
+        for (String address : addresses) {
+            System.out.print(address + " ");
+        }
+        System.out.println();
+        List<String> names = getField(
+                new Function1<Customer, Boolean>() {
+                    @Override
+                    public Boolean call(Customer in1) {
+                        return in1.enabled;
+                    }
+                },
+                new Function1<Customer, String>() {
+                    @Override
+                    public String call(Customer in1) {
+                        return in1.name;
+                    }
+                });
+        for (String name : names) {
+            System.out.print(name + " ");
+        }
+    }
+
+
+}
+```
 
 * 함수를 순수하게 
+``` java
+package chapter3.pure;
 
+import chapter3.Contract;
+import chapter3.Customer;
+import chapter3.Foreach1;
+import chapter3.Function1;
 
-* 부수효과 
+import java.util.ArrayList;
+import java.util.List;
 
+/**
+ * 순수함수 컨셉으로 작업한 클래스
+ */
+public class FunctionalConcepts {
 
+    private FunctionalConcepts() {
+    }
+
+    /**
+     * @param inList
+     * @param customer_id
+     * @return
+     */
+    public static ArrayList<Customer> getCustomerById(ArrayList<Customer> inList, final Integer customer_id) {
+        return filter(inList, new Function1<Customer,
+                Boolean>() {
+            public Boolean call(Customer customer) {
+                return customer.id == customer_id;
+            }
+        });
+    }
+
+    /**
+     * @param customer_id
+     */
+    public static void setContractDisabledForCustomer(ArrayList<Customer> inList, Integer customer_id) {
+        for (Customer customer : inList) {
+            if (customer.id == customer_id) {
+                customer.contract.enabled = false;
+            }
+        }
+    }
+
+    /**
+     * @param customer_id
+     */
+    public static void setContractEnabledForCustomer(ArrayList<Customer> inList, Integer customer_id) {
+        for (Customer customer : getCustomerById(inList, customer_id)) {
+            customer.contract.enabled = true;
+        }
+    }
+
+    /**
+     *
+     * @param inList
+     * @param customer_id
+     * @param status
+     */
+    public static void setContractForCustomer(ArrayList<Customer> inList, Integer customer_id, final Boolean status) {
+        foreach(getCustomerById(inList, customer_id),
+                new Foreach1<Customer>() {
+                    public void call(Customer customer) {
+                        customer.contract.enabled = status;
+                    }
+                });
+    }
+
+    /**
+     *
+     * @param customer_id
+     * @param status
+     * @return
+     */
+    public static List<Contract> setContractForCustomer(Integer customer_id, final Boolean status) {
+        return map(getCustomerById(Customer.allCustomers, customer_id), new Function1<Customer, Contract>() {
+                    public Contract call(Customer customer) {
+                        return customer.contract.setEnabled(status);
+                    }
+                }
+        );
+    }
+
+    /**
+     * @param inList
+     * @param func
+     * @param <A1>
+     * @param <B>
+     * @return
+     */
+    public static <A1, B> List<B> map(List<A1> inList, Function1<A1, B> func) {
+        ArrayList<B> outList = new ArrayList<B>();
+        for (A1 obj : inList) {
+            outList.add(func.call(obj));
+        }
+        return outList;
+    }
+
+    /**
+     * @param inList
+     * @param func
+     * @param <A>
+     */
+    public static <A> void foreach(ArrayList<A> inList, Foreach1<A> func) {
+        for (A obj : inList) {
+            func.call(obj);
+        }
+    }
+
+    /**
+     * @param inList
+     * @param func
+     * @param <A>
+     * @return
+     */
+    public static <A> ArrayList<A> filter(ArrayList<A> inList, Function1<A, Boolean> func) {
+        ArrayList<A> outList = new ArrayList<A>();
+        for (A obj : inList) {
+            if (func.call(obj)) {
+                outList.add(obj);
+            }
+        }
+        return outList;
+    }
+
+    /**
+     * @param inList
+     * @param function1
+     * @param function2
+     * @param <B>
+     * @return
+     */
+    public static <B> List<B> getField(ArrayList<Customer> inList,
+                                       Function1<Customer, Boolean> function1,
+                                       Function1<Customer, B> function2) {
+        ArrayList<B> outList = new ArrayList<B>();
+        for (Customer customer : filter(inList, function1)) {
+            outList.add(function2.call(customer));
+        }
+        return outList;
+    }
+
+}
+```
+
+* 부수효과 (인자로 전달된 객체 필드를 건드는 일)
+```
+public static <A1,B> List<B> map(List<A1> inList, Function1<A1,B> func) { 
+   ArrayList<B> outList = new ArrayList<B>();
+   for(A1 obj : inList) {
+     outList.add(func.call(obj)); 
+   }
+   return outList;
+}
+
+```
 # 정리하기
+ * 고차 함수로 코드 중복을 줄이고 순수 함수를 만들어 테스트 편의성을 높일 수 있습니다. 
+ * 이책에서는 문법이 자바와 유사하고 자바로 코딩할 수 있다는 점을 들어 그루비를 대체 언어로 선정하였습니다. 
+   ( filter, map에대응되는 findAll, collect 고차함수를 내장하였음 )
+
+
+
+그루비 ( 동적 타이핑 언어 )
+> 그루비는 동적 타이핑 언어dynamically typed language입니다. 런타임 시점에 새로운 타입 을 생성할 수 있고, 컴파일 시점에서는 맞지 않는 타입을 전달해도 경고조차 하지 않 습니다. 그루비의 이런 특징은, 함수에 부적합한 클래스를 넘기지 않도록 코딩 시 100% 단위 테스트를 작성함으로써 극복할 수 있습니다.
+> 설치방법 : http://groovy-lang.org/download.html#otherways
