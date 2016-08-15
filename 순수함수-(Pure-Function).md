@@ -5,7 +5,7 @@
 * 순수 함수는 참조 투명성을 보장합니다. 입력값이 같다면 결과값도 항상 같습니다. 
 * 다중 쓰레드에서 실행되기 위해 쉽게 재배치 되며 순서를 변경할 수 있습니다. 그로 인해 멀티코어 프로세서에서 동시성 프로그래밍에 사용하기 쉽습니다.
 
-* 입력에 따라 출력이 달라진다. 
+# 입력에 따라 출력이 달라진다. 
 ``` java
 package chapter3;
 
@@ -234,7 +234,7 @@ public class Customer {
 }
 ```
 
-* 함수를 순수하게 
+# 함수를 순수하게 
 ``` java
 package chapter3.pure;
 
@@ -398,11 +398,103 @@ public static <A1,B> List<B> map(List<A1> inList, Function1<A1,B> func) {
 
 
 
-그루비 ( 동적 타이핑 언어 )
+# 그루비 ( 동적 타이핑 언어 )
 > 그루비는 동적 타이핑 언어dynamically typed language입니다. 런타임 시점에 새로운 타입 을 생성할 수 있고, 컴파일 시점에서는 맞지 않는 타입을 전달해도 경고조차 하지 않 습니다. 그루비의 이런 특징은, 함수에 부적합한 클래스를 넘기지 않도록 코딩 시 100% 단위 테스트를 작성함으로써 극복할 수 있습니다.
 > 설치방법 : http://groovy-lang.org/download.html#otherways
 ``` groovy 
+// 널 체크가 필요없는 안전한 방법
 def getCustomerById(Integer customerId) { 
    Customer.allCustomers.findAll({ customer -> customer.id = = customerId })
+}
+
+// id와 동일한 고객 리스트를 가지고와서 그 고객상태를 false 변경하고 계약내용을 확인하는 함수 
+def setContractForCustomer(Integer customerId) { 
+   Customer.allCustomers.findAll({ 
+       customer -> customer.id = = customerId }).collect({ 
+       customer -> customer.contract.setEnabled(false) }).each({ 
+       contract -> println contract })
+}
+```
+
+# 그루비 문법에 맞게 리팩토링
+``` groovy 
+import java.util.ArrayList;
+import java.util.List;
+
+public class Customer {
+
+    static public ArrayList<Customer> allCustomers = new ArrayList<Customer>();
+    public Integer id = 0;
+    public String name = "";
+    public String address = "";
+    public String state = "";
+    public String primaryContact = "";
+    public String domain = "";
+    public Boolean enabled = true;
+    public Contract contract;
+
+    public Customer() {}
+
+
+    public Customer setCustomerId(Integer customer_id) {
+        this.customer_id = customer_id;
+        return this;
+    }
+
+    public Customer setName(String name) {
+        this.name = name;
+        return this;
+    }
+
+    public Customer setState(String state) {
+        this.state = state;
+        return this;
+    }
+
+    public Customer setDomain(String domain) {
+        this.domain = domain;
+        return this;
+    }
+
+    public Customer setEnabled(Boolean enabled) {
+        this.enabled = enabled;
+        return this;
+    }
+
+    public Customer setContract(Contract contract) {
+        this.contract = contract;
+        return this;
+    }
+
+    static def EnabledCustomer = { customer -> customer.enabled == true }
+    static def DisabledCustomer = { customer -> customer.enabled == false }
+
+    public static List<String> getDisabledCustomerNames() {
+        Customer.allCustomers.findAll(DisabledCustomer).collect({ cutomer ->
+            cutomer.name
+        })
+    }
+
+    public static List<String> getEnabledCustomerStates() {
+        Customer.allCustomers.findAll(EnabledCustomer).collect({ cutomer ->
+            cutomer.state
+        })
+    }
+
+    public static List<String> getEnabledCustomerDomains() {
+        Customer.allCustomers.findAll(EnabledCustomer).collect({ cutomer ->
+            cutomer.domain
+        })
+    }
+
+    public static List<String> getEnabledCustomerSomeoneEmail(String someone) {
+        Customer.allCustomers.findAll(EnabledCustomer).collect({ cutomer ->
+            someone + "@" + cutomer.domain
+        })
+    }
+
+    public static ArrayList<Customer> getCustomerById(ArrayList<Customer> inList, final Integer customer_id) {
+        inList.findAll({ customer -> customer.customer_id == customer_id })
+    }
 }
 ```
