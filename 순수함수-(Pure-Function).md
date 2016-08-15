@@ -1,7 +1,5 @@
 # 순수함수 (Pure Function)
-> 함수는 주어진 입력으로 계산하는 것 이외에 프로그램의 실행에 영향을 미치지 않아야 하며, 이를 부수 효과(side effect)가 없어야 한다고 합니다. 이러한 함수를 순수 함수라고 합니다. 
-> 이해하기 쉽습니다.
-> 함수의 정확성을 증명하기 쉽습니다.
+> 함수는 주어진 입력으로 계산하는 것 이외에 프로그램의 실행에 영향을 미치지 않아야 하며, 이를 부수 효과(side effect)가 없어야 한다고 합니다. 이러한 함수를 순수 함수라고 합니다. 이론은 쉬우나 구현은 조금은 다른것 같습니다. 
 * 순수 함수는 참조 투명성을 보장합니다. 입력값이 같다면 결과값도 항상 같습니다. 
 * 다중 쓰레드에서 실행되기 위해 쉽게 재배치 되며 순서를 변경할 수 있습니다. 그로 인해 멀티코어 프로세서에서 동시성 프로그래밍에 사용하기 쉽습니다.
 
@@ -25,6 +23,10 @@ public class Customer {
     public Contract contract;
 
     public Customer() {
+    }
+
+    public interface Function1<A1, B> {
+        public B call(A1 in1);
     }
 
     /**
@@ -236,16 +238,6 @@ public class Customer {
 
 # 함수를 순수하게 
 ``` java
-package chapter3.pure;
-
-import chapter3.Contract;
-import chapter3.Customer;
-import chapter3.Foreach1;
-import chapter3.Function1;
-
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * 순수함수 컨셉으로 작업한 클래스
  */
