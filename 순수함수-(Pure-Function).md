@@ -401,7 +401,8 @@ public static <A1,B> List<B> map(List<A1> inList, Function1<A1,B> func) {
 # 그루비 ( 동적 타이핑 언어 )
 > 그루비는 동적 타이핑 언어dynamically typed language입니다. 런타임 시점에 새로운 타입 을 생성할 수 있고, 컴파일 시점에서는 맞지 않는 타입을 전달해도 경고조차 하지 않 습니다. 그루비의 이런 특징은, 함수에 부적합한 클래스를 넘기지 않도록 코딩 시 100% 단위 테스트를 작성함으로써 극복할 수 있습니다.
 > 설치방법 : http://groovy-lang.org/download.html#otherways
-``` groovy 
+
+```groovy 
 // 널 체크가 필요없는 안전한 방법
 def getCustomerById(Integer customerId) { 
    Customer.allCustomers.findAll({ customer -> customer.id = = customerId })
@@ -417,7 +418,7 @@ def setContractForCustomer(Integer customerId) {
 ```
 
 # 그루비 문법에 맞게 리팩토링
-``` groovy 
+```java 
 import java.util.ArrayList;
 import java.util.List;
 
