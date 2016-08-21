@@ -1,4 +1,4 @@
-# 2장. 제어문과 함수형 변환 (작성중)
+# 2장. 제어문과 함수형 변환
 
 ## 논리에 따라 흐름 제어하기
 * 데이터의 흐름을 제어하기 위해서는 논리연산이 필요하다.
@@ -82,6 +82,53 @@
   * `not=`은 동등이 아님을 검사한다.
 
 ### - 컬렉션에 사용하는 논리 검사
+* `empty?`를 사용하면 벡터와 리스트, 맵, 집합이 비었는지 확인할 수 있다.
+
+```clojure
+(empty? [:table :door :key])
+;=> false
+
+(empty? []) ;; 벡터
+;=> true
+
+(empty? {}) ;; 맵
+;=> true
+
+(empty? `()) ;; 리스트
+;=> true
+```
+
+* `empty?` 함수의 실제 정의를 보면 `ㅜnot`과 `seq`를 사용한 것을 알 수 있다.
+
+```clojure
+(defn empty? [coll]
+  (not (seq coll)))
+```
+
+* 클로저에는 컬렉션 추상과 시퀀스 추상이 있다.
+* 컬렉션은 벡터, 리스트, 맵처럼 단순히 요소를 모아놓은 것이다.
+* clojure.lang.IPersistentCollection 인터페이스를 구현한 존속적, 불변적 자료구조를 말한다.
+* 이를 통해 `count`, `conj`, `seq`와 같은 함수들을 공유한다.
+* `seq` 함수는 컬렉션을 시퀀스로 바꾸어 준다.
+* 시퀀스 추상은 컬렉션을 리스트처럼 순차적으로 다룰 수 있게 해준다.
+* 시퀀스들도 존속적, 불변적이며 `first`, `rest`, `cons` 함수를 공유한다.
+* `seq` 함수는 컬렉션을 받아서 시퀀스로 반환하는데, 빈 컬렉션이면 `nil`을 반환한다.
+
+```clojure
+(seq [1 2 3])
+;=> (1 2 3)
+
+(class [1 2 3])
+;=> clojure.lang.PersistentVector
+
+(class (seq [1 2 3]))
+;=> clojure.lang.PersistentVector$ChunkedSeq
+
+(seq [])
+;=> nil
+```
+
+
 
 ### - 흐름 제어 이용하기
 
