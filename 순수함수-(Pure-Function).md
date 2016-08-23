@@ -382,16 +382,16 @@ public class FunctionalConcepts {
  * 순수 함수에 가까울수록 문제를찾기가 수월하게 됨. 쉬운 테스트 가능
 
 
-```
 # 정리하기
  * 고차 함수로 코드 중복을 줄이고 순수 함수를 만들면 테스트하기 좋아지고 함수의 이해도가 높아진다.
  * 이책에서는 문법이 자바와 유사하고 자바로 코딩할 수 있다는 점을 들어 그루비를 대체 언어로 선정.
    ( filter, map에대응되는 findAll, collect 고차함수를 내장하였음 )
 
+
 ## 그루비란 
 https://github.com/funfunStudy/study/wiki/Groovy
 
-* 그루비로 리펙토링 
+# 그루비로 리펙토링 
 ```groovy 
 // 널 체크가 필요없는 안전한 방법
 def getCustomerById(Integer customerId) { 
