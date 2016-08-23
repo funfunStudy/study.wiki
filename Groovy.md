@@ -117,10 +117,9 @@ def http = [
     200 : 'ok',
     400 : 'bad request'
     ]
- 
+assert http.size() == 3 
 assert http[200] == 'ok'
 http[500] == 'internal server error'
-assert http.size() == 4
 
 //클로져 이용한 출력
 http.each{
