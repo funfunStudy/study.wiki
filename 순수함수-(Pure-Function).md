@@ -375,34 +375,28 @@ public class FunctionalConcepts {
 }
 ```
 
-* 부수효과 (인자로 전달된 객체 필드를 건드는 일)
+## 부수효과 (인자로 전달된 객체 필드를 건드는 일)
  * 함수의 외부의 변수를 변경하거나 파일이나 네트워크로 데이터를 내보내지 않는다. 
  * 예외도 부수효과이다.
  * 부수효과를 제거해야 순수함수요건이 완성됨
- * 쉬운 테스트 가능
-```
-public static <A1,B> List<B> map(List<A1> inList, Function1<A1,B> func) { 
-   ArrayList<B> outList = new ArrayList<B>();
-   for(A1 obj : inList) {
-     outList.add(func.call(obj)); 
-   }
-   return outList;
-}
+ * 순수 함수에 가까울수록 문제를찾기가 수월하게 됨. 쉬운 테스트 가능
+
 
 ```
 # 정리하기
- * 고차 함수로 코드 중복을 줄이고 순수 함수를 만들어 테스트 편의성을 높일 수 있다.
+ * 고차 함수로 코드 중복을 줄이고 순수 함수를 만들면 테스트하기 좋아지고 함수의 이해도가 높아진다.
  * 이책에서는 문법이 자바와 유사하고 자바로 코딩할 수 있다는 점을 들어 그루비를 대체 언어로 선정.
    ( filter, map에대응되는 findAll, collect 고차함수를 내장하였음 )
- * 변화되는 상태가 없기 때문에 몇몇 변화되는 부분이 있는 경우보다 코드에서 오류가 날 가능성이 줄어든다. 각 중간 단계에서 훨씬 간단하게 별도의 유닛 테스트를 작성 할 수 있음
 
-* 그루비란 
+## 그루비란 
 https://github.com/funfunStudy/study/wiki/Groovy
 
+* 그루비로 리펙토링 
 ```groovy 
 // 널 체크가 필요없는 안전한 방법
 def getCustomerById(Integer customerId) { 
-   Customer.allCustomers.findAll({ customer -> customer.id = = customerId })
+   Customer.allCustomers
+   .findAll({ customer -> customer.id = = customerId })
 }
 
 // id와 동일한 고객 리스트를 가지고와서 그 고객상태를 false 변경하고 계약내용을 확인하는 함수 
