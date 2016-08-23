@@ -396,13 +396,13 @@ https://github.com/funfunStudy/study/wiki/Groovy
 // 널 체크가 필요없는 안전한 방법
 def getCustomerById(Integer customerId) { 
    Customer.allCustomers
-   .findAll({ customer -> customer.id = = customerId })
+   .findAll({ customer -> customer.id == customerId })
 }
 
 // id와 동일한 고객 리스트를 가지고와서 그 고객상태를 false 변경하고 계약내용을 확인하는 함수 
 def setContractForCustomer(Integer customerId) { 
    Customer.allCustomers.findAll({ 
-       customer -> customer.id = = customerId }).collect({ 
+       customer -> customer.id == customerId }).collect({ 
        customer -> customer.contract.setEnabled(false) }).each({ 
        contract -> println contract })
 }
