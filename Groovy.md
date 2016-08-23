@@ -40,6 +40,13 @@ println 3.toString();
 * def를 이용한 형 지정 생략은 변수, 메소드, 인수, 반환값에도 적용 가능
 * def를 지정하는 것은 자바에서 Object형을 지정한 것과 같음.
 
+## 메소드의 리턴문
+* 리턴 생략 가능
+* 생략시 맨 마지막 문장의 결과 값을 리턴값으로 간주
+
+## For in 반복문
+* for (변수멍 in 컬렉션) 
+
 ## 클로져 
 > 그루비 클로져는 코드 블록 혹은 메서드 포인터와 같다. 클로져는 정의 후  나중에 실행할 코드 조각을 말한다.
 > 클로저는 어딘가에 정의된 임의의 코드가 다른 코드에 전달되고 실행되는 것을 말한다. 객체지향 언어에서는 이런 행동을 흉내 낼때 매서드-객체 패턴을 사용하곤 한다. 그루비에서 클로저는 다른 코드 블록처럼 중괄호로 둘러싸인 문장들이다. 인자가 있는 경우에는 먼저 인자들이 나오고 화살표( -> ) 뒤에 문장들이 나오기도 한다. 
@@ -86,6 +93,7 @@ class Closer01 {
 ```
 
 ## 맵
+* key:Value 형태로 이루어지며 JVM에서 java.util.HashMap으로 인식
 ```
 def http = [
     100 : 'continue',
@@ -96,6 +104,18 @@ def http = [
 assert http[200] == 'ok'
 http[500] == 'internal server error'
 assert http.size() == 4
+
+//클로져 이용한 출력
+http.each{
+        key, value ->
+        println "key: ${key}, value: ${value}"
+}
+/**
+// 출력 
+key: 100, value: continue
+key: 200, value: ok
+key: 400, value: bad request
+*/
 ```
 
 ## 리스트
@@ -104,7 +124,13 @@ def roman = [ '', '1', '2', '3', '4', '5', '6', '7'  ]
 assert roman[4] == '4'
   
 roman[8] = '8'
-assert roman.size() == 9
+assert roman.size() == 9 
+
+def list = [1, 2, 3].collect { it = it * it }
+println(list) // [ 1, 4, 9 ]
+
+def countDef =[1,3,4,5,6,2,1,11].count(1)
+println(countDef) // 2 출력 1의 갯수 
 ```
 
 ## range
