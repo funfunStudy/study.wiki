@@ -43,6 +43,7 @@ println 3.toString();
 ## 클로져 
 > 그루비 클로져는 코드 블록 혹은 메서드 포인터와 같다. 클로져는 정의 후  나중에 실행할 코드 조각을 말한다.
 > 클로저는 어딘가에 정의된 임의의 코드가 다른 코드에 전달되고 실행되는 것을 말한다. 객체지향 언어에서는 이런 행동을 흉내 낼때 매서드-객체 패턴을 사용하곤 한다. 그루비에서 클로저는 다른 코드 블록처럼 중괄호로 둘러싸인 문장들이다. 인자가 있는 경우에는 먼저 인자들이 나오고 화살표( -> ) 뒤에 문장들이 나오기도 한다. 
+
 ```
 [1, 2, 3].each { entry -> println entry }
 ```
@@ -50,10 +51,13 @@ println 3.toString();
 1. each 반복 메서드 
 1. { entry -> println entry } 중괄호 내의 클로저 entry 인자 
 1. println entry 문장 
+
 ```
 [1,2,3].each{it+1}
 // 출력 : 2 3 4 (인수를 생략하면 암묵적인수 it을 사용하면 된다)
+```
 
+```
 class Closer01 {
     def cl = { param1, param2 -> param1 + param2 }
     def cl_mul = { param, param2 -> param2 * param2 }
@@ -74,14 +78,14 @@ class Closer01 {
 ```
 
 
-# 패키지 표현방식 
+## 패키지 표현방식 
 ```
 자바 : java.net.URLEncoder.encode("a b");
 // 그루비 코드는 짧기만 한게 아니라, 코드의 목적을 가장 간단한 형태로 보여준다. 
 그루비: URLEncoder.encode 'a b'
 ```
 
-# 맵
+## 맵
 ```
 def http = [
     100 : 'continue',
@@ -94,7 +98,7 @@ http[500] == 'internal server error'
 assert http.size() == 4
 ```
 
-# 리스트
+## 리스트
 ```
 def roman = [ '', '1', '2', '3', '4', '5', '6', '7'  ]
 assert roman[4] == '4'
@@ -103,7 +107,7 @@ roman[8] = '8'
 assert roman.size() == 9
 ```
 
-# range
+## range
 ```
 def x = 1..10
 assert x.contains(5)
