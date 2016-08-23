@@ -102,7 +102,6 @@ class Closer01 {
 // 출력은 3, 4 
 ```
 
-
 ## 패키지 표현방식 
 ```
 자바 : java.net.URLEncoder.encode("a b");
