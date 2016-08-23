@@ -1,6 +1,6 @@
 # 그루비 ( 동적 타이핑 언어 )
 > 그루비는 동적 타이핑 언어이다. 런타임 시점에 새로운 타입을 생성할 수 있고, 컴파일 시점에서는 맞지 않는 타입을 전달해도 경고조차 하지 않는다. 그루비의 이런 특징은, 함수에 부적합한 클래스를 넘기지 않도록 코딩 시 100% 단위 테스트를 작성함으로써 극복할 수 있다.
-> 설치방법 : http://groovy-lang.org/download.html#otherways
+* 설치방법 : http://groovy-lang.org/download.html#otherways
 * 전세계 16위 언어비중을 차지 ( http://www.tiobe.com/tiobe-index )
 * 안드로이드의 빌드 스크립트로 널리 쓰임
 * 기존 언어와는 달리 변수 타입이 동적(dynamical)이고 유연하며, 소스 파일을 컴파일하지 않고 바로 실행시키는 스크립팅 언어
@@ -10,6 +10,17 @@
  * 미묘한 차이점들을 제외하면 자바 문법에서 상당히 많은 부분이 그루비 문법에 포함
  * 모든 것을 객체로 다루기 ( 함수, 숫자 모든것을 객체로 )
  * 새로운 자료형에 관련된 연산자와 표현식 
+
+## "==" 의미
+* ==는 모든 형식에서 동등함을 의미 (equals()의 의미 
+* 자바에서의 == 를 사용하고 싶다면 is라는 내장 함수를 사용
+ * ex> foo.is(bar)
+
+## Groovy에서는 모든게 객체이다, 숫자도
+```
+println 3.toString();
+3.plus(3)  // 6
+```
 
 ## 문자열
 * 작은 따옴표 (') : 자바의 문자열과 거의 같은 용도 
@@ -22,7 +33,7 @@
 * 인수가 한개 : println 'Hello World!'
 * 인수가 여러개 : printf '%5.3f, 345.0
 * 인수가 없을때(생락불가능) : println() // ()가 없으면 에러
-* 메소드 호출할때(생략불가능) : println someMethod('foo')
+* 함수에서 메소드 호출할때(생략불가능) : println someMethod('foo')
 
 ## def를 이용한 형 지정 생략
 * String name = 'Lee' -> def name = 'Lee'
@@ -30,11 +41,37 @@
 * def를 지정하는 것은 자바에서 Object형을 지정한 것과 같음.
 
 ## 클로져 
-* 그루비 클로져는 코드 블록 혹은 메서드 포인터와 같다. 클로져는 정의 후  나중에 실행할 코드 조각을 말한다.
-* 간단한 예저
+> 그루비 클로져는 코드 블록 혹은 메서드 포인터와 같다. 클로져는 정의 후  나중에 실행할 코드 조각을 말한다.
+> 클로저는 어딘가에 정의된 임의의 코드가 다른 코드에 전달되고 실행되는 것을 말한다. 객체지향 언어에서는 이런 행동을 흉내 낼때 매서드-객체 패턴을 사용하곤 한다. 그루비에서 클로저는 다른 코드 블록처럼 중괄호로 둘러싸인 문장들이다. 인자가 있는 경우에는 먼저 인자들이 나오고 화살표( -> ) 뒤에 문장들이 나오기도 한다. 
 ```
-def clos = { println "hello!" } println "Executing the closure:"clos()                          
-// "hello!"를 출력한다.
+[1, 2, 3].each { entry -> println entry }
+```
+1. [1, 2, 3] 리스트 
+1. each 반복 메서드 
+1. { entry -> println entry } 중괄호 내의 클로저 entry 인자 
+1. println entry 문장 
+```
+[1,2,3].each{it+1}
+// 출력 : 2 3 4 (인수를 생략하면 암묵적인수 it을 사용하면 된다)
+```
+```
+class Closer01 {
+    def cl = { param1, param2 -> param1 + param2 }
+    def cl_mul = { param, param2 -> param2 * param2 }
+
+    static def func_cl(pc) {
+        def val = 1
+        pc(val, 2)
+    }
+
+    public static void main(String[] args) {
+        def closer01 = new Closer01()
+        println "${func_cl(closer01.cl)}"
+        println "${func_cl(closer01.cl_mul)}"
+    }
+}
+
+// 출력은 3, 4 
 ```
 
 
@@ -44,18 +81,6 @@ def clos = { println "hello!" } println "Executing the closure:"clos()
 // 그루비 코드는 짧기만 한게 아니라, 코드의 목적을 가장 간단한 형태로 보여준다. 
 그루비: URLEncoder.encode 'a b'
 ```
-
-
-# 코드를 객체로 - 클로저
-
-> 클로저는 어딘가에 정의된 임의의 코드가 다른 코드에 전달되고 실행되는 것을 말한다. 객체지향 언어에서는 이런 행동을 흉내 낼때 매서드-객체 패턴을 사용하곤 한다. 그루비에서 클로저는 다른 코드 블록처럼 중괄호로 둘러싸인 문장들이다. 인자가 있는 경우에는 먼저 인자들이 나오고 화살표( -> ) 뒤에 문장들이 나오기도 한다. 
-```
-[1, 2, 3].each { entry -> println entry }
-```
-1. [1, 2, 3] 리스트 
-1. each 반복 메서드 
-1. { entry -> println entry } 중괄호 내의 클로저 entry 인자 
-1. println entry 문장 
 
 # 맵
 ```
