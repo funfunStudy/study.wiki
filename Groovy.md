@@ -21,3 +21,73 @@
 * String name = 'Lee' -> def name = 'Lee'
 * def를 이용한 형 지정 생략은 변수, 메소드, 인수, 반환값에도 적용 가능
 * def를 지정하는 것은 자바에서 Object형을 지정한 것과 같음.
+
+## 클로져 
+* 그루비 클로져는 코드 블록 혹은 메서드 포인터와 같다. 클로져는 정의 후  나중에 실행할 코드 조각을 말한다.
+* 간단한 예저
+```
+def clos = { println "hello!" } println "Executing the closure:"clos()                          
+// "hello!"를 출력한다.
+```
+
+
+
+# 그루비 ( 동적 타이핑 언어 )
+> 그루비는 동적 타이핑 언어이다. 런타임 시점에 새로운 타입을 생성할 수 있고, 컴파일 시점에서는 맞지 않는 타입을 전달해도 경고조차 하지 않는다. 그루비의 이런 특징은, 함수에 부적합한 클래스를 넘기지 않도록 코딩 시 100% 단위 테스트를 작성함으로써 극복할 수 있다.
+> 설치방법 : http://groovy-lang.org/download.html#otherways
+
+* 자바와의 차이점 ( 비슷하다 )
+ * 미묘한 차이점들을 제외하면 자바 문법에서 상당히 많은 부분이 그루비 문법에 포함
+ * 모든 것을 객체로 다루기 ( 함수, 숫자 모든것을 객체로 )
+ * 새로운 자료형에 관련된 연산자와 표현식 
+ * 패키지 표현방식 
+```
+자바 : java.net.URLEncoder.encode("a b");
+// 그루비 코드는 짧기만 한게 아니라, 코드의 목적을 가장 간단한 형태로 보여준다. 
+그루비: URLEncoder.encode 'a b'
+```
+
+
+* 코드를 객체로 - 클로저
+
+> 클로저는 어딘가에 정의된 임의의 코드가 다른 코드에 전달되고 실행되는 것을 말한다. 객체지향 언어에서는 이런 행동을 흉내 낼때 매서드-객체 패턴을 사용하곤 한다. 그루비에서 클로저는 다른 코드 블록처럼 중괄호로 둘러싸인 문장들이다. 인자가 있는 경우에는 먼저 인자들이 나오고 화살표( -> ) 뒤에 문장들이 나오기도 한다. 
+```
+[1, 2, 3].each { entry -> println entry }
+```
+1. [1, 2, 3] 리스트 
+1. each 반복 메서드 
+1. { entry -> println entry } 중괄호 내의 클로저 entry 인자 
+1. println entry 문장 
+
+* 맵
+```
+def http = [
+    100 : 'continue',
+    200 : 'ok',
+    400 : 'bad request'
+    ]
+ 
+assert http[200] == 'ok'
+http[500] == 'internal server error'
+assert http.size() == 4
+```
+
+* 리스트
+```
+def roman = [ '', '1', '2', '3', '4', '5', '6', '7'  ]
+assert roman[4] == '4'
+  
+roman[8] = '8'
+assert roman.size() == 9
+```
+
+* range
+```
+def x = 1..10
+assert x.contains(5)
+assert x.contains(15) == false
+assert x.size() == 10
+assert x.from == 1
+assert x.to == 10
+assert x.reverse() == 10..1
+```
