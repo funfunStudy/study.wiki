@@ -117,6 +117,9 @@ key: 100, value: continue
 key: 200, value: ok
 key: 400, value: bad request
 */
+
+http.put(500, 'test')
+println(http) // [100:continue, 200:ok, 400:bad request, 500:test]
 ```
 
 ## 리스트
@@ -129,7 +132,8 @@ assert roman.size() == 9
 
 def list = [1, 2, 3].collect { it = it * it }
 println(list) // [ 1, 4, 9 ]
-
+list.add(10)
+println(list) // [ 1, 4, 9, 10 ]
 def countDef =[1,3,4,5,6,2,1,11].count(1)
 println(countDef) // 2 출력 1의 갯수 
 ```
