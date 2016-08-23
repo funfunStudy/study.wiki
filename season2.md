@@ -1,3 +1,8 @@
+### 자유주제
+* [2016-08-02](https://github.com/funfunStudy/study/wiki/2016-08-02)
+* [2016-07-26](https://github.com/funfunStudy/study/wiki/2016-07-26)
+
+### 주제선정
 * 스칼라로 배우는 함수형 프로그래밍
  * [함수형 프로그래밍이란 무엇인가? - 우명인](https://github.com/funfunStudy/study/wiki/2016-08-09-wmi)
  * [스칼라로 함수형 프로그래밍 시작하기 - 조백규](https://github.com/funfunStudy/study/wiki/2016-08-09-cbk)
@@ -23,11 +28,3 @@
 * 함수형 사고
  * [2장 전환 - 길민희](https://github.com/funfunStudy/study/wiki/2016-08-09-kmh)
  * [3장 양도하라 - 길민희] (https://github.com/funfunStudy/study/wiki/%5B%ED%95%A8%EC%88%98%ED%98%95%EC%82%AC%EA%B3%A0%5D-Chapter3-%EC%96%91%EB%8F%84%ED%95%98%EB%9D%BC)
-
-
-
-* [2016-08-23](https://github.com/funfunStudy/study/wiki/2016-08-23)
-* [2016-08-16](https://github.com/funfunStudy/study/wiki/2016-08-16)
-* [2016-08-09](https://github.com/funfunStudy/study/wiki/2016-08-09)
-* [2016-08-02](https://github.com/funfunStudy/study/wiki/2016-08-02)
-* [2016-07-26](https://github.com/funfunStudy/study/wiki/2016-07-26)
