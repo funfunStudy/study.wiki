@@ -136,6 +136,22 @@ list.add(10)
 println(list) // [ 1, 4, 9, 10 ]
 def countDef =[1,3,4,5,6,2,1,11].count(1)
 println(countDef) // 2 출력 1의 갯수 
+
+// Create a list
+def colorList = ["Red", "Green", "Blue", "Red", "Green", "Blue"]
+println "colorList : " + colorList
+println colorList.class.name
+
+colorList : [Red, Green, Blue, Red, Green, Blue]
+java.util.ArrayList
+
+// Create a set
+def colorSet = colorList as Set
+println "colorSet : " + colorSet
+println colorSet.class.name
+
+colorSet : [Red, Green, Blue]
+java.util.LinkedHashSet
 ```
 
 ## range
