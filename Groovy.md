@@ -53,8 +53,7 @@ println 3.toString();
 ```
 [1,2,3].each{it+1}
 // 출력 : 2 3 4 (인수를 생략하면 암묵적인수 it을 사용하면 된다)
-```
-```
+
 class Closer01 {
     def cl = { param1, param2 -> param1 + param2 }
     def cl_mul = { param, param2 -> param2 * param2 }
