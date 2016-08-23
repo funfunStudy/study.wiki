@@ -24,6 +24,8 @@
  * [2장 전환 - 길민희](https://github.com/funfunStudy/study/wiki/2016-08-09-kmh)
  * [3장 양도하라 - 길민희] (https://github.com/funfunStudy/study/wiki/%5B%ED%95%A8%EC%88%98%ED%98%95%EC%82%AC%EA%B3%A0%5D-Chapter3-%EC%96%91%EB%8F%84%ED%95%98%EB%9D%BC)
 
+
+
 * [2016-08-23](https://github.com/funfunStudy/study/wiki/2016-08-23)
 * [2016-08-16](https://github.com/funfunStudy/study/wiki/2016-08-16)
 * [2016-08-09](https://github.com/funfunStudy/study/wiki/2016-08-09)
