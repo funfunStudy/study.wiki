@@ -391,7 +391,7 @@ public class FunctionalConcepts {
 ## 그루비란 
 https://github.com/funfunStudy/study/wiki/Groovy
 
-# 그루비로 리펙토링 
+# 그루비 문법에 맞게 리팩토링
 ```groovy 
 // 널 체크가 필요없는 안전한 방법
 def getCustomerById(Integer customerId) { 
@@ -407,8 +407,6 @@ def setContractForCustomer(Integer customerId) {
        contract -> println contract })
 }
 ```
-
-# 그루비 문법에 맞게 리팩토링
 ```java 
 import java.util.ArrayList;
 import java.util.List;
