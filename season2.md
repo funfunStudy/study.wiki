@@ -18,7 +18,7 @@
  * [튜플 - 조재용](https://medium.com/@goinhacker/haskell-study-7-b391da1a80b1#.o3eotm4vq)
  * [타입시스템 - 조재용](https://medium.com/@goinhacker/haskell-study-8-45ceced8490#.kjggt0iwv)
 * 함수형 길들이기
- * [일급함수의 이해 - 이형석](https://github.com/funfunStudy/study/wiki/%EC%9D%BC%EA%B8%89%ED%95%A8%EC%88%98)
+ * [일급함수 - 이형석](https://github.com/funfunStudy/study/wiki/%EC%9D%BC%EA%B8%89%ED%95%A8%EC%88%98)
  * [순수함수 - 이형석](https://github.com/funfunStudy/study/wiki/%EC%88%9C%EC%88%98%ED%95%A8%EC%88%98-(Pure-Function))
  * [그루비 - 이형석](https://github.com/funfunStudy/study/wiki/Groovy)
 * 함수형 사고
