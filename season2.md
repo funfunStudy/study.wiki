@@ -17,7 +17,12 @@
  * [범위 지정 - 조재용](https://medium.com/@goinhacker/haskell-study-5-5a8a16cd10e1#.ho8vg9enq)
  * [리스트 정의 - 조재용](https://medium.com/@goinhacker/haskell-study-6-29fb025379e9#.h6rw4adz7)
  * [튜플 - 조재용](https://medium.com/@goinhacker/haskell-study-7-b391da1a80b1#.o3eotm4vq)
- * [타입시스템 - 조재용](https://medium.com/@goinhacker/haskell-study-8-45ceced8490#.kjggt0iwv)
+ * [정적타입시스템 - 조재용](https://medium.com/@goinhacker/haskell-study-8-45ceced8490#.kjggt0iwv)
+ * [타입변수 - 조재용](https://medium.com/@goinhacker/haskell-study-9-22fc1b2977aa#.boixudunu)
+ * [타입클래스 - 조재용](https://medium.com/@goinhacker/haskell-10-typeclasses-101-d0095b2614d3#.esh7knb4i)
+ * [패턴매칭 - 조재용](https://medium.com/@goinhacker/haskell-11-pattern-matching-40828f99b372#.7a8czfbyb)
+ * [가드 - 조재용](https://medium.com/@goinhacker/haskell-12-guards-guards-a201bed8ed2#.qv0qscv89)
+ * [Where - 조재용](https://medium.com/@goinhacker/haskell-13-where-c11d054f05e1#.ne4masj80)
 * 함수형 길들이기
  * [일급함수 - 이형석](https://github.com/funfunStudy/study/wiki/%EC%9D%BC%EA%B8%89%ED%95%A8%EC%88%98)
  * [순수함수 - 이형석](https://github.com/funfunStudy/study/wiki/%EC%88%9C%EC%88%98%ED%95%A8%EC%88%98-(Pure-Function))
