@@ -9,6 +9,7 @@
  * [함수적 자료구조 - 우명인](https://medium.com/@lazysoul/%ED%95%A8%EC%88%98%EC%A0%81-%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0-ee38a4a982c1#.g60v9ksnj)
  * [함수적 자료구조(공변성과 불공변성) - 우명인](https://medium.com/@lazysoul/%EA%B3%B5%EB%B3%80%EA%B3%BC-%EB%B6%88%EB%B3%80-297cadba191#.w85z9hmyt)
  * [4장 예외를 이용하지 않은 오류처리 - 조백규](https://github.com/funfunStudy/study/wiki/2016-08-16-cbk)
+ * [5장 엄격성과 나태성(Stream)](https://medium.com/@lazysoul/%EC%97%84%EA%B2%A9%EC%84%B1%EA%B3%BC-%EB%82%98%ED%83%9C%EC%84%B1-lazy-stream-27a1aaf1b49d#.8tnj3ys8y)
  * [6장 순수 함수적 상태 - 조백규](https://github.com/funfunStudy/study/wiki/2016-09-20-cbk)
 * Learn you a Haskell for Great Good!
  * [하스켈 기본 연산, 문법 - 조재용](https://medium.com/@goinhacker/haskell-study-2-3f0ab61dbfb3#.ry7xyu79m)
