@@ -28,6 +28,7 @@
  * [일급함수 - 이형석](https://github.com/funfunStudy/study/wiki/%EC%9D%BC%EA%B8%89%ED%95%A8%EC%88%98)
  * [순수함수 - 이형석](https://github.com/funfunStudy/study/wiki/%EC%88%9C%EC%88%98%ED%95%A8%EC%88%98-(Pure-Function))
  * [그루비 - 이형석](https://github.com/funfunStudy/study/wiki/Groovy)
+ * [불변변수 - 이형석](https://github.com/funfunStudy/study/wiki/%EB%B6%88%EB%B3%80%EB%B3%80%EC%88%98)
 * 함수형 사고
  * [2장 전환 - 길민희](https://github.com/funfunStudy/study/wiki/2016-08-09-kmh)
  * [3장 양도하라 - 길민희] (https://github.com/funfunStudy/study/wiki/%5B%ED%95%A8%EC%88%98%ED%98%95%EC%82%AC%EA%B3%A0%5D-Chapter3-%EC%96%91%EB%8F%84%ED%95%98%EB%9D%BC)
