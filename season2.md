@@ -1,6 +1,7 @@
 ### 자유주제
 * [2016-07-26](https://github.com/funfunStudy/study/wiki/2016-07-26)
 * [2016-08-02](https://github.com/funfunStudy/study/wiki/2016-08-02)
+* [2016-10-18](https://github.com/funfunStudy/study/wiki/2016-10-18)
 
 ### 주제선정
 * 스칼라로 배우는 함수형 프로그래밍
