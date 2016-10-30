@@ -26,10 +26,11 @@
  * [가드 - 조재용](https://medium.com/@goinhacker/haskell-12-guards-guards-a201bed8ed2#.qv0qscv89)
  * [Where - 조재용](https://medium.com/@goinhacker/haskell-13-where-c11d054f05e1#.ne4masj80)
 * 함수형 길들이기
- * [일급함수 - 이형석](https://github.com/funfunStudy/study/wiki/%EC%9D%BC%EA%B8%89%ED%95%A8%EC%88%98)
- * [순수함수 - 이형석](https://github.com/funfunStudy/study/wiki/%EC%88%9C%EC%88%98%ED%95%A8%EC%88%98-(Pure-Function))
- * [그루비 - 이형석](https://github.com/funfunStudy/study/wiki/Groovy)
- * [불변변수 - 이형석](https://github.com/funfunStudy/study/wiki/%EB%B6%88%EB%B3%80%EB%B3%80%EC%88%98)
+ * [1장. 일급함수 - 이형석](https://github.com/funfunStudy/study/wiki/%EC%9D%BC%EA%B8%89%ED%95%A8%EC%88%98)
+ * [2장. 순수함수 - 이형석](https://github.com/funfunStudy/study/wiki/%EC%88%9C%EC%88%98%ED%95%A8%EC%88%98-(Pure-Function))
+ * [3장. 그루비 - 이형석](https://github.com/funfunStudy/study/wiki/Groovy)
+ * [4장. 불변변수 - 이형석](https://github.com/funfunStudy/study/wiki/%EB%B6%88%EB%B3%80%EB%B3%80%EC%88%98)
+ * [5장. 재귀함수 - 이형석](https://github.com/funfunStudy/study/wiki/%EC%A0%9C%EA%B7%80%ED%95%A8%EC%88%98)
 * 함수형 사고
  * [2장 전환 - 길민희](https://github.com/funfunStudy/study/wiki/2016-08-09-kmh)
  * [3장 양도하라 - 길민희] (https://github.com/funfunStudy/study/wiki/%5B%ED%95%A8%EC%88%98%ED%98%95%EC%82%AC%EA%B3%A0%5D-Chapter3-%EC%96%91%EB%8F%84%ED%95%98%EB%9D%BC)
