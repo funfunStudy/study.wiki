@@ -2,6 +2,7 @@
 * [2016-07-26](https://github.com/funfunStudy/study/wiki/2016-07-26)
 * [2016-08-02](https://github.com/funfunStudy/study/wiki/2016-08-02)
 * [2016-10-18](https://github.com/funfunStudy/study/wiki/2016-10-18)
+* [2016-11-29 with Kevin, 성큼](https://github.com/funfunStudy/study/wiki/2016-11-29)
 
 ### 주제선정
 * 스칼라로 배우는 함수형 프로그래밍
