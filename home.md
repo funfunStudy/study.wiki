@@ -17,5 +17,6 @@
 * [Kotlin으로 Android를 개발하면서 느낀점 및 장점 소개](https://medium.com/@lazysoul/android-kotlin%EC%9C%BC%EB%A1%9C-%EA%B0%9C%EB%B0%9C%ED%95%98%EB%A9%B4%EC%84%9C-%EB%8A%90%EB%82%80%EC%A0%90-7756c46a2b1e#.goqk45v0t)
 
 ## 진행상황
+* [Season3 - 함수형 프로그래밍에 대해서 - 2017.01.31 ~ 미정](https://github.com/funfunStudy/study/wiki/season3)
 * [Season2 - 함수형 프로그래밍에 대해서 - 2016.07.26 ~ 2016.12.06](https://github.com/funfunStudy/study/wiki/season2)
 * [Season1 - 함수형 프로그래밍을 익히기 위한 Scala 공부 - 2016.03.15 ~ 2016.07.20](https://github.com/funfunStudy/study/wiki/season1)
