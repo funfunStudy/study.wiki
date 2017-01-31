@@ -8,4 +8,4 @@
 
 
 ### [learn you a haskell](http://learnyouahaskell.com/)
- * [재귀 정리(Haskel) - 조재용 ](https://jaeyongcho.gitbooks.io/learnyouahaskell/content/recursion.html)
+ * [재귀 - 조재용 ](https://jaeyongcho.gitbooks.io/learnyouahaskell/content/recursion.html)
