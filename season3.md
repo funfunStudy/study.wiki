@@ -9,3 +9,7 @@
 
 ### [learn you a haskell](http://learnyouahaskell.com/)
  * [재귀 - 조재용 ](https://jaeyongcho.gitbooks.io/learnyouahaskell/content/recursion.html)
+
+### Fp깨념 잡기
+ * [이름에 의한 호출 - 우명인 ](https://medium.com/@lazysoul/%EC%9D%B4%EB%A6%84%EC%97%90-%EC%9D%98%ED%95%9C-%ED%98%B8%EC%B6%9C-%EA%B0%92%EC%97%90-%EC%9D%98%ED%95%9C-%ED%98%B8%EC%B6%9C-call-by-name-call-by-value-5598aa89fdaa#.ni9xt3mxi)
+ * [1급 객체란?(First-class citizen - 우명인](https://medium.com/@lazysoul/functional-programming-%EC%97%90%EC%84%9C-1%EA%B8%89-%EA%B0%9D%EC%B2%B4%EB%9E%80-ba1aeb048059#.eiwlfdte2)
