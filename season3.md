@@ -10,7 +10,7 @@
 ### [learn you a haskell](http://learnyouahaskell.com/)
  * [재귀 - 조재용 ](https://jaeyongcho.gitbooks.io/learnyouahaskell/content/recursion.html)
 
-### [함수형 길들이기](https://github.com/hyungsok/Becoming_Fuctional)
+### 함수형 길들이기 : [git](https://github.com/hyungsok/Becoming_Fuctional)
  * [패턴매칭 - 이형석](https://www.gitbook.com/book/hyungsok/becoming-fuctional/edit#/edit/master/patten-match.md?_k=2bdqz2)
 
 ### Fp 개념 잡기
