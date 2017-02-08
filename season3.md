@@ -11,7 +11,7 @@
  * [재귀 - 조재용 ](https://jaeyongcho.gitbooks.io/learnyouahaskell/content/recursion.html)
 
 ### 함수형 길들이기 : [git](https://github.com/hyungsok/Becoming_Fuctional)
- * [패턴매칭 - 이형석](https://www.gitbook.com/book/hyungsok/becoming-fuctional/edit#/edit/master/patten-match.md?_k=2bdqz2)
+ * [패턴매칭 - 이형석](https://hyungsok.gitbooks.io/becoming-fuctional/content/patten-match.html)
 
 ### Fp 개념 잡기
  * [이름에 의한 호출 - 우명인 ](https://medium.com/@lazysoul/%EC%9D%B4%EB%A6%84%EC%97%90-%EC%9D%98%ED%95%9C-%ED%98%B8%EC%B6%9C-%EA%B0%92%EC%97%90-%EC%9D%98%ED%95%9C-%ED%98%B8%EC%B6%9C-call-by-name-call-by-value-5598aa89fdaa#.ni9xt3mxi)
