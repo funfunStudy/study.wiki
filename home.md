@@ -13,14 +13,15 @@
 * [함수적사고 영문 pdf](https://files.slack.com/files-pri/T0SEZDW8K-F1V3ACRKP/functional_thinking.pdf)
 
 ## Kotlin Refer
+* [Kotlin](http://kotlinlang.org/)
 * [Kotlin 맛보기](https://docs.google.com/presentation/d/1UyAjJaoypkG_U_5ukJr87M3Mfq05BRSDPkQEZVhHobg/edit)
 * [Kotlin으로 Android를 개발하면서 느낀점 및 장점 소개](https://medium.com/@lazysoul/android-kotlin%EC%9C%BC%EB%A1%9C-%EA%B0%9C%EB%B0%9C%ED%95%98%EB%A9%B4%EC%84%9C-%EB%8A%90%EB%82%80%EC%A0%90-7756c46a2b1e#.goqk45v0t)
 
 ## Idris
- * [Idris](http://docs.idris-lang.org/en/latest/index.html)
+* [Idris](http://docs.idris-lang.org/en/latest/index.html)
 
 ## Elm
- * [Elm](http://elm-lang.org/)
+* [Elm](http://elm-lang.org/)
 
 ## 진행상황
 * [Season3 - 함수형 프로그래밍에 대해서2 - 2017.01.31 ~ 2017.04.18](https://github.com/funfunStudy/study/wiki/season3)
