@@ -20,7 +20,7 @@
  * [Idris](http://docs.idris-lang.org/en/latest/index.html)
 
 ## Elm
- * [Elm](http://elm.io/)
+ * [Elm](http://elm-lang.org/)
 
 ## 진행상황
 * [Season3 - 함수형 프로그래밍에 대해서2 - 2017.01.31 ~ 2017.04.18](https://github.com/funfunStudy/study/wiki/season3)
