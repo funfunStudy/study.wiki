@@ -16,6 +16,12 @@
 * [Kotlin 맛보기](https://docs.google.com/presentation/d/1UyAjJaoypkG_U_5ukJr87M3Mfq05BRSDPkQEZVhHobg/edit)
 * [Kotlin으로 Android를 개발하면서 느낀점 및 장점 소개](https://medium.com/@lazysoul/android-kotlin%EC%9C%BC%EB%A1%9C-%EA%B0%9C%EB%B0%9C%ED%95%98%EB%A9%B4%EC%84%9C-%EB%8A%90%EB%82%80%EC%A0%90-7756c46a2b1e#.goqk45v0t)
 
+## Idris
+ * [Idris](http://docs.idris-lang.org/en/latest/index.html)
+
+## Elm
+ * [Elm](http://elm.io/)
+
 ## 진행상황
 * [Season3 - 함수형 프로그래밍에 대해서2 - 2017.01.31 ~ 2017.04.18](https://github.com/funfunStudy/study/wiki/season3)
 * [Season2 - 함수형 프로그래밍에 대해서1 - 2016.07.26 ~ 2016.12.06](https://github.com/funfunStudy/study/wiki/season2)
