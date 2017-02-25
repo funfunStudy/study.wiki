@@ -18,6 +18,10 @@
  * [1급 객체란?(First-class citizen) - 우명인](https://medium.com/@lazysoul/functional-programming-%EC%97%90%EC%84%9C-1%EA%B8%89-%EA%B0%9D%EC%B2%B4%EB%9E%80-ba1aeb048059#.eiwlfdte2)
  * [High-order-function - 우명인](https://medium.com/@lazysoul/high-order-function-%EA%B3%A0%EC%B0%A8%ED%95%A8%EC%88%98-22b147d0c4a5#.do367dnvy)
 
+### Functional Programming in Java 8 : 자바8 람다의 힘
+* [정리자료](https://insford.gitbooks.io/java8/content)
+* [책링크](http://www.yes24.com/24/goods/13488109?scode=032&OzSrank=1)
+
 ### 알고리즘 문제풀이 (2/14)
  * [이항 쇼다운](https://www.acmicpc.net/problem/6591)
  * [종이의 개수](https://www.acmicpc.net/problem/1780)
