@@ -19,7 +19,7 @@
  * [High-order-function - 우명인](https://medium.com/@lazysoul/high-order-function-%EA%B3%A0%EC%B0%A8%ED%95%A8%EC%88%98-22b147d0c4a5#.do367dnvy)
 
 ### Functional Programming in Java 8 : 자바8 람다의 힘
-* [정리자료](https://insford.gitbooks.io/java8/content)
+* [스터디내용 정리자료](https://insford.gitbooks.io/java8/content)
 * [책링크](http://www.yes24.com/24/goods/13488109?scode=032&OzSrank=1)
 
 ### 알고리즘 문제풀이 (2/14)
