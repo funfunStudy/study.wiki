@@ -24,4 +24,4 @@
 * [Elm](http://elm-lang.org/)
 
 ## JAVA
-* [ - 조백규](https://insford.gitbooks.io/java8/content/)
+* [Functional Programming in Java 8 : 자바8 람다의 힘 - 조백규](https://insford.gitbooks.io/java8/content/)
