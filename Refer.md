@@ -1,5 +1,5 @@
 ## Becoming Functional 
-* [함수형 길들이기(Groovy, Scala)] - 이형석(https://hyungsok.gitbooks.io/becoming-fuctional/content)
+* [함수형 길들이기(Groovy, Scala) - 이형석](https://hyungsok.gitbooks.io/becoming-fuctional/content)
 
 ## Haskell
 * [하스켈을 배워보자(영어 원문)](http://learnyouahaskell.com/chapters)
