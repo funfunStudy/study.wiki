@@ -2,7 +2,7 @@
 * [하스켈을 배워보자](http://learnyouahaskell.com/chapters)
 * [하스켈을 배워보자 정리 - 조재용](https://jaeyongcho.gitbooks.io/learnyouahaskell/content/)
 
-### SCALA Refer
+## SCALA Refer
 * [scalaDocumentation](http://docs.scala-lang.org)
 * [programing in scala 2nd - pdf](http://ccfit.nsu.ru/~den/Scala/programming_in_scala_2nd.pdf)
 * [스칼라 학교](http://twitter.github.io/scala_school/ko/index.html) 번역 됨
