@@ -1,3 +1,6 @@
+## Becoming Functional ( 함수형 길들이기 ) : Java, Groovy, Scala 언어포함  
+* [함수형 길들이기](https://hyungsok.gitbooks.io/becoming-fuctional/content)
+
 ## Haskell
 * [하스켈을 배워보자(영어 원문)](http://learnyouahaskell.com/chapters)
 * [하스켈을 배워보자 정리 - 조재용](https://jaeyongcho.gitbooks.io/learnyouahaskell/content/)
@@ -19,9 +22,6 @@
 
 ## JAVA
 * [Functional Programming in Java 8 : 자바8 람다의 힘 - 조백규](https://insford.gitbooks.io/java8/content/)
-
-## Groovy
-* [ - 이형석](https://hyungsok.gitbooks.io/becoming-fuctional/content)
 
 ## Idris
 * [Idris](http://docs.idris-lang.org/en/latest/index.html)
