@@ -1,7 +1,7 @@
 #Fun-FunctionalProgramming Study
 
-## Reffer
-* [언어별 reffer 및 documents](https://github.com/funfunStudy/study/wiki/reffer)
+## Refer
+* [언어별 refer 및 documents](https://github.com/funfunStudy/study/wiki/reffer)
 
 ## 진행상황
 * [Season3 - 함수형 프로그래밍에 대해서2 - 2017.01.31 ~ 2017.04.18](https://github.com/funfunStudy/study/wiki/season3)
