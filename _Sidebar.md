@@ -8,4 +8,4 @@
 * [Elm](https://github.com/funfunStudy/study/wiki/refer#elm)
 
 # 스터디 진행상황
-* [ㅇ](https://github.com/funfunStudy/study/wiki/season1)
+* [함수형 프로그래밍을 익히기 위한 Scala 공부](https://github.com/funfunStudy/study/wiki/season1)
