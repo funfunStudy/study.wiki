@@ -1,5 +1,6 @@
 ## HasKel Refer
 * [하스켈을 배워보자](http://learnyouahaskell.com/chapters)
+* [하스켈을 배워보자 정리 - 조재용](https://jaeyongcho.gitbooks.io/learnyouahaskell/content/)
 
 ### SCALA Refer
 * [scalaDocumentation](http://docs.scala-lang.org)
