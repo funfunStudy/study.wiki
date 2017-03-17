@@ -1,4 +1,4 @@
-#Fun-FunctionalProgramming Study
+# Fun-FunctionalProgramming Study
 
 ## Refer
 * [언어별 refer 및 documents](https://github.com/funfunStudy/study/wiki/reffer)
