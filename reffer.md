@@ -17,11 +17,11 @@
 * [Kotlin 맛보기](https://docs.google.com/presentation/d/1UyAjJaoypkG_U_5ukJr87M3Mfq05BRSDPkQEZVhHobg/edit)
 * [Kotlin으로 Android를 개발하면서 느낀점 및 장점 소개](https://medium.com/@lazysoul/android-kotlin%EC%9C%BC%EB%A1%9C-%EA%B0%9C%EB%B0%9C%ED%95%98%EB%A9%B4%EC%84%9C-%EB%8A%90%EB%82%80%EC%A0%90-7756c46a2b1e#.goqk45v0t)
 
+## JAVA
+* [Functional Programming in Java 8 : 자바8 람다의 힘 - 조백규](https://insford.gitbooks.io/java8/content/)
+
 ## Idris
 * [Idris](http://docs.idris-lang.org/en/latest/index.html)
 
 ## Elm
 * [Elm](http://elm-lang.org/)
-
-## JAVA
-* [Functional Programming in Java 8 : 자바8 람다의 힘 - 조백규](https://insford.gitbooks.io/java8/content/)
