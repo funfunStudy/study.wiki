@@ -3,5 +3,5 @@
 * [Kotlin](https://github.com/funfunStudy/study/wiki/refer#kotlin)
 * [Java](https://github.com/funfunStudy/study/wiki/refer#java)
 * [Groovy](https://github.com/funfunStudy/study/wiki/refer#groovy)
-* [Idris](https://github.com/funfunStudy/study/wiki/refer#Idris)
-* [Elm](https://github.com/funfunStudy/study/wiki/refer#Elm)
+* [Idris](https://github.com/funfunStudy/study/wiki/refer#idris)
+* [Elm](https://github.com/funfunStudy/study/wiki/refer#elm)
