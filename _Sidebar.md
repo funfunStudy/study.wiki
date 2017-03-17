@@ -6,3 +6,5 @@
 * [Groovy](https://github.com/funfunStudy/study/wiki/refer#groovy)
 * [Idris](https://github.com/funfunStudy/study/wiki/refer#idris)
 * [Elm](https://github.com/funfunStudy/study/wiki/refer#elm)
+
+# 스터디 진행상황
