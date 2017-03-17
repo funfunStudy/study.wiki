@@ -3,7 +3,7 @@
 * [Scala](https://github.com/funfunStudy/study/wiki/refer#scala)
 * [Kotlin](https://github.com/funfunStudy/study/wiki/refer#kotlin)
 * [Java](https://github.com/funfunStudy/study/wiki/refer#java)
-* [Groovy](https://github.com/funfunStudy/study/wiki/refer#groovy)
+* [Becoming-Functional](https://github.com/funfunStudy/study/wiki/Refer#becoming-functional)
 * [Idris](https://github.com/funfunStudy/study/wiki/refer#idris)
 * [Elm](https://github.com/funfunStudy/study/wiki/refer#elm)
 
