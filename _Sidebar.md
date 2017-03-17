@@ -8,3 +8,4 @@
 * [Elm](https://github.com/funfunStudy/study/wiki/refer#elm)
 
 # 스터디 진행상황
+* [ㅇ](https://github.com/funfunStudy/study/wiki/season1)
