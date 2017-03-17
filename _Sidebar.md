@@ -11,3 +11,6 @@
 * [함수형 프로그래밍을 익히기 위한 Scala 공부](https://github.com/funfunStudy/study/wiki/season1)
 * [함수형 프로그래밍 익히기1](https://github.com/funfunStudy/study/wiki/season2)
 * [함수형 프로그래밍 익히기2](https://github.com/funfunStudy/study/wiki/season3)
+
+# 뻔뻔한 발표
+* [뻔뻔한 발표-1](https://github.com/funfunStudy/study/wiki/2016-12-06)
