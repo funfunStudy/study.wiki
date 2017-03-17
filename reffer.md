@@ -20,6 +20,9 @@
 ## JAVA
 * [Functional Programming in Java 8 : 자바8 람다의 힘 - 조백규](https://insford.gitbooks.io/java8/content/)
 
+## Groovy
+* [ - 이형석](https://hyungsok.gitbooks.io/becoming-fuctional/content)
+
 ## Idris
 * [Idris](http://docs.idris-lang.org/en/latest/index.html)
 
