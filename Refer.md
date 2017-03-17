@@ -1,4 +1,4 @@
-## Becoming Functional (함수형 길들이기)
+## Becoming Functional 
 * [함수형 길들이기 - 이형석](https://hyungsok.gitbooks.io/becoming-fuctional/content)
 
 ## Haskell
