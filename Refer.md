@@ -30,5 +30,12 @@
 ## Elm
 * [Elm](http://elm-lang.org/)
 
+### Fp 개념 잡기
+ * [이름에 의한 호출 - 우명인 ](https://medium.com/@lazysoul/%EC%9D%B4%EB%A6%84%EC%97%90-%EC%9D%98%ED%95%9C-%ED%98%B8%EC%B6%9C-%EA%B0%92%EC%97%90-%EC%9D%98%ED%95%9C-%ED%98%B8%EC%B6%9C-call-by-name-call-by-value-5598aa89fdaa#.ni9xt3mxi)
+ * [1급 객체란?(First-class citizen) - 우명인](https://medium.com/@lazysoul/functional-programming-%EC%97%90%EC%84%9C-1%EA%B8%89-%EA%B0%9D%EC%B2%B4%EB%9E%80-ba1aeb048059#.eiwlfdte2)
+ * [High-order-function - 우명인](https://medium.com/@lazysoul/high-order-function-%EA%B3%A0%EC%B0%A8%ED%95%A8%EC%88%98-22b147d0c4a5#.do367dnvy)
+ * [Currying(커링) - 우명인 ](https://medium.com/@lazysoul/currying-%EC%BB%A4%EB%A7%81-b7af0b2aaef1#.wv17fod5v)
+ * [TypeClass(타입클래스) - 우명인](https://medium.com/@lazysoul/typeclass-%ED%83%80%EC%9E%85%ED%81%B4%EB%9E%98%EC%8A%A4-ccc1c45a23bf#.o994bl6un)
+
 ## 기타
 * [MicroService - 조재용](https://docs.google.com/presentation/d/1PGFz1VRHUPq83Shv0GiMZP3JGOIlT0SsQdSmvb4zIsc/edit#slide=id.9610ba70-bb08-11e6-9365-9ff98593542d)
