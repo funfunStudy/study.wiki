@@ -14,3 +14,4 @@
 
 # 뻔뻔한 발표
 * [뻔뻔한 발표-1](https://github.com/funfunStudy/study/wiki/2016-12-06)
+* [뻔뻔한 발표-2](https://github.com/funfunStudy/study/wiki/2017-5-10)
