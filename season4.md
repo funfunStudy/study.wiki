@@ -17,6 +17,7 @@
 ### [learn you a haskell](http://learnyouahaskell.com/)
 
 ### Fp 개념 잡기
+* [Functor(펑터)](https://medium.com/@lazysoul/functor-%ED%8E%91%ED%84%B0-7d5819a87b91)
 
 ### RxSwift
 
