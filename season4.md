@@ -25,3 +25,4 @@
 ### 아카(Akka)
 
 ### 함수형 자바스크립트
+* [일급 함수와 응용형 프로그래밍-박새미](https://github.com/rosd89/functional-js/blob/master/md/2.%EC%9D%BC%EA%B8%89%20%ED%95%A8%EC%88%98%EC%99%80%20%EC%9D%91%EC%9A%A9%ED%98%95%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D.md)
