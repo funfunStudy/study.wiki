@@ -18,6 +18,7 @@
 
 ### Fp 개념 잡기
 * [Functor(펑터)-우명인](https://medium.com/@lazysoul/functor-%ED%8E%91%ED%84%B0-7d5819a87b91)
+* [Observable & Subject(RxSwift)-권문범](https://www.icloud.com/keynote/06tbB0pRgai6BoA9OUHTIw8gQ#.Rx._Observables_._Subjects)
 
 ### RxSwift
 
