@@ -23,6 +23,9 @@
 * [Observable & Subject-권문범](https://www.icloud.com/keynote/06tbB0pRgai6BoA9OUHTIw8gQ#.Rx._Observables_._Subjects)
 
 ### 아카(Akka)
+* [Introducing Akka-이정훈](https://medium.com/@ahaljh/introducing-akka-a47c0222be6a)
+* [The Reactive Manifesto-이정훈](https://medium.com/@ahaljh/the-reactive-manifesto-16ed38106103)
+* [Akka’s Hello World-이정훈](https://medium.com/@ahaljh/akkas-hello-world-e1ca7bdd28ac)
 
 ### 함수형 자바스크립트
 * [일급 함수와 응용형 프로그래밍-박새미](https://github.com/rosd89/functional-js/blob/master/md/2.%EC%9D%BC%EA%B8%89%20%ED%95%A8%EC%88%98%EC%99%80%20%EC%9D%91%EC%9A%A9%ED%98%95%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D.md)
