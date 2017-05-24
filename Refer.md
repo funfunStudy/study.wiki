@@ -37,6 +37,6 @@
  * [High-order-function - 우명인](https://medium.com/@lazysoul/high-order-function-%EA%B3%A0%EC%B0%A8%ED%95%A8%EC%88%98-22b147d0c4a5#.do367dnvy)
  * [Currying(커링) - 우명인 ](https://medium.com/@lazysoul/currying-%EC%BB%A4%EB%A7%81-b7af0b2aaef1#.wv17fod5v)
  * [TypeClass(타입클래스) - 우명인](https://medium.com/@lazysoul/typeclass-%ED%83%80%EC%9E%85%ED%81%B4%EB%9E%98%EC%8A%A4-ccc1c45a23bf#.o994bl6un)
-
+ * [Functor(펑터) - 우명인 ](https://medium.com/@lazysoul/functor-%ED%8E%91%ED%84%B0-7d5819a87b91)
 ## 기타
 * [MicroService - 조재용](https://docs.google.com/presentation/d/1PGFz1VRHUPq83Shv0GiMZP3JGOIlT0SsQdSmvb4zIsc/edit#slide=id.9610ba70-bb08-11e6-9365-9ff98593542d)
