@@ -40,3 +40,4 @@
  * [Functor(펑터) - 우명인 ](https://medium.com/@lazysoul/functor-%ED%8E%91%ED%84%B0-7d5819a87b91)
 ## 기타
 * [MicroService - 조재용](https://docs.google.com/presentation/d/1PGFz1VRHUPq83Shv0GiMZP3JGOIlT0SsQdSmvb4zIsc/edit#slide=id.9610ba70-bb08-11e6-9365-9ff98593542d)
+* [gRPC - 조재용](https://medium.com/@goinhacker/microservices-with-grpc-d504133d191d)
