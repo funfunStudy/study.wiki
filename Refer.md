@@ -41,3 +41,6 @@
 ## 기타
 * [MicroService - 조재용](https://docs.google.com/presentation/d/1PGFz1VRHUPq83Shv0GiMZP3JGOIlT0SsQdSmvb4zIsc/edit#slide=id.9610ba70-bb08-11e6-9365-9ff98593542d)
 * [gRPC - 조재용](https://medium.com/@goinhacker/microservices-with-grpc-d504133d191d)
+
+## RxSwift
+* [Filtering Operators - 김경국](https://medium.com/@kgkim/rxswift-5-filtering-operators-4b757d4a6593)
