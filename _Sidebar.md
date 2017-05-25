@@ -6,6 +6,7 @@
 * [Becoming-Functional](https://github.com/funfunStudy/study/wiki/Refer#becoming-functional)
 * [Idris](https://github.com/funfunStudy/study/wiki/refer#idris)
 * [Elm](https://github.com/funfunStudy/study/wiki/refer#elm)
+* [RxSwift](https://github.com/funfunStudy/study/wiki/Refer#rxswift)
 
 # 스터디 진행상황
 * [함수형 프로그래밍을 익히기 위한 Scala 공부](https://github.com/funfunStudy/study/wiki/season1)
