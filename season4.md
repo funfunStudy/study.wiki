@@ -15,6 +15,7 @@
    * 시즌4 뻔뻔한 발표는 기존보다 규모 있게 외부인들을 초청합니다.
 
 ### [learn you a haskell](http://learnyouahaskell.com/)
+* [하스켈 - 조재용](https://jaeyongcho.gitbooks.io/learnyouahaskell/content/)
 
 ### Fp 개념 잡기
 * [Functor(펑터)-우명인](https://medium.com/@lazysoul/functor-%ED%8E%91%ED%84%B0-7d5819a87b91)
