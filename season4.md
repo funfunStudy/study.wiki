@@ -22,6 +22,7 @@
 
 ### [RxSwift](https://store.raywenderlich.com/products/rxswift)
 * [Observable & Subject-권문범](https://www.icloud.com/keynote/06tbB0pRgai6BoA9OUHTIw8gQ#.Rx._Observables_._Subjects)
+* [Transforming Operators-권문범](https://www.icloud.com/keynote/0l2P0-FhutHQURPpqlxI7NCPw#.Rx._Transforming_Operators)
 
 ### 아카(Akka)
 * [Introducing Akka-이정훈](https://medium.com/@ahaljh/introducing-akka-a47c0222be6a)
