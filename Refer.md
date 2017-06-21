@@ -43,5 +43,7 @@
 * [gRPC - 조재용](https://medium.com/@goinhacker/microservices-with-grpc-d504133d191d)
 
 ## RxSwift
+* [Observable & Subject-권문범](https://www.icloud.com/keynote/06tbB0pRgai6BoA9OUHTIw8gQ#.Rx._Observables_._Subjects)
 * [Filtering Operators - 김경국](https://medium.com/@kgkim/rxswift-5-filtering-operators-4b757d4a6593)
+* [Transforming Operators-권문범](https://www.icloud.com/keynote/0l2P0-FhutHQURPpqlxI7NCPw#.Rx._Transforming_Operators)
 * [Combining Operators - 김경국](https://medium.com/@kgkim/rxswift-9-combining-operators-940f690e9d31)
