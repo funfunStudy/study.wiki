@@ -19,6 +19,8 @@
 
 ### Fp 개념 잡기
 * [Functor(펑터)-우명인](https://medium.com/@lazysoul/functor-%ED%8E%91%ED%84%B0-7d5819a87b91)
+* [함수적 자료구조-우명인](https://medium.com/@lazysoul/%ED%95%A8%EC%88%98%EC%A0%81-%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0-ee38a4a982c1)
+* [Kotlin으로 List 구현-우명인](https://github.com/myeonginwoo/KotlinBasic/blob/master/src/main/kotlin/List.kt)
 
 ### [RxSwift](https://store.raywenderlich.com/products/rxswift)
 * [Observable & Subject-권문범](https://www.icloud.com/keynote/06tbB0pRgai6BoA9OUHTIw8gQ#.Rx._Observables_._Subjects)
