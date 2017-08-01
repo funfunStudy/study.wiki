@@ -1,0 +1,1 @@
+[시즌2](https://github.com/funfunStudy/study/wiki/2016-12-06)
