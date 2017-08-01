@@ -1,2 +1,3 @@
-[시즌2](https://github.com/funfunStudy/study/wiki/2016-12-06)
-[시즌3](https://github.com/funfunStudy/study/wiki/2017-5-10)
+# 뻔뻔한 발표 
+ * [2회](https://github.com/funfunStudy/study/wiki/2017-5-10)
+ * [1회](https://github.com/funfunStudy/study/wiki/2016-12-06)
