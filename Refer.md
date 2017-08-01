@@ -39,13 +39,12 @@
  * [Currying(커링) - 우명인 ](https://medium.com/@lazysoul/currying-%EC%BB%A4%EB%A7%81-b7af0b2aaef1#.wv17fod5v)
  * [TypeClass(타입클래스) - 우명인](https://medium.com/@lazysoul/typeclass-%ED%83%80%EC%9E%85%ED%81%B4%EB%9E%98%EC%8A%A4-ccc1c45a23bf#.o994bl6un)
  * [Functor(펑터) - 우명인 ](https://medium.com/@lazysoul/functor-%ED%8E%91%ED%84%B0-7d5819a87b91)
-## 기타
-* [MicroService - 조재용](https://docs.google.com/presentation/d/1PGFz1VRHUPq83Shv0GiMZP3JGOIlT0SsQdSmvb4zIsc/edit#slide=id.9610ba70-bb08-11e6-9365-9ff98593542d)
-* [gRPC - 조재용](https://medium.com/@goinhacker/microservices-with-grpc-d504133d191d)
-
 ## RxSwift
 * [Observable & Subject-권문범](https://www.icloud.com/keynote/06tbB0pRgai6BoA9OUHTIw8gQ#.Rx._Observables_._Subjects)
 * [Filtering Operators - 김경국](https://medium.com/@kgkim/rxswift-5-filtering-operators-4b757d4a6593)
 * [Transforming Operators-권문범](https://www.icloud.com/keynote/0l2P0-FhutHQURPpqlxI7NCPw#.Rx._Transforming_Operators)
 * [Combining Operators - 김경국](https://medium.com/@kgkim/rxswift-9-combining-operators-940f690e9d31)
 * [Rx Cocoa - 권문범](https://www.icloud.com/keynote/0FGfxKh5fS88MxbkkDRp8vhAQ#.Rx._RxCocoa)
+## 기타
+* [MicroService - 조재용](https://docs.google.com/presentation/d/1PGFz1VRHUPq83Shv0GiMZP3JGOIlT0SsQdSmvb4zIsc/edit#slide=id.9610ba70-bb08-11e6-9365-9ff98593542d)
+* [gRPC - 조재용](https://medium.com/@goinhacker/microservices-with-grpc-d504133d191d)
