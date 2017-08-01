@@ -17,6 +17,7 @@
 * [함수적사고 영문 pdf](https://files.slack.com/files-pri/T0SEZDW8K-F1V3ACRKP/functional_thinking.pdf)
 
 ## Kotlin
+* [kotlinWithFp](https://www.slideshare.net/myeonginwoo/kotlin-with-fp-78400965)
 * [Kotlin Link](https://kotlin.link/)
 * [Kotlin](http://kotlinlang.org/)
 * [Kotlin 맛보기](https://docs.google.com/presentation/d/1UyAjJaoypkG_U_5ukJr87M3Mfq05BRSDPkQEZVhHobg/edit)
