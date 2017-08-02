@@ -45,6 +45,7 @@
 * [Transforming Operators-권문범](https://www.icloud.com/keynote/0l2P0-FhutHQURPpqlxI7NCPw#.Rx._Transforming_Operators)
 * [Combining Operators - 김경국](https://medium.com/@kgkim/rxswift-9-combining-operators-940f690e9d31)
 * [Rx Cocoa - 권문범](https://www.icloud.com/keynote/0FGfxKh5fS88MxbkkDRp8vhAQ#.Rx._RxCocoa)
+* [Rx Cocoa advanced - 권문범](https://www.icloud.com/keynote/02OXsAeGfGRbyR7aPPw3VO7pQ#.Rx._RxCocoa_advanced)
 ## 기타
 * [MicroService - 조재용](https://docs.google.com/presentation/d/1PGFz1VRHUPq83Shv0GiMZP3JGOIlT0SsQdSmvb4zIsc/edit#slide=id.9610ba70-bb08-11e6-9365-9ff98593542d)
 * [gRPC - 조재용](https://medium.com/@goinhacker/microservices-with-grpc-d504133d191d)
