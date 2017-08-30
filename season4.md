@@ -29,6 +29,8 @@
 * [Combining Operators - 김경국](https://medium.com/@kgkim/rxswift-9-combining-operators-940f690e9d31)
 * [Rx Cocoa - 권문범](https://www.icloud.com/keynote/0FGfxKh5fS88MxbkkDRp8vhAQ#.Rx._RxCocoa)
 * [Rx Cocoa advanced - 권문범](https://www.icloud.com/keynote/02OXsAeGfGRbyR7aPPw3VO7pQ#.Rx._RxCocoa_advanced)
+* [Error Handling - 권문범](https://www.icloud.com/keynote/0jmwjvBpaiRPjl_gwMe636xRA#.Rx._Error_Handling)
+* Schedulers - 권문범
 
 ### 아카(Akka)
 * [Introducing Akka-이정훈](https://medium.com/@ahaljh/introducing-akka-a47c0222be6a)
