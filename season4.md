@@ -31,6 +31,7 @@
 * [Rx Cocoa advanced - 권문범](https://www.icloud.com/keynote/02OXsAeGfGRbyR7aPPw3VO7pQ#.Rx._RxCocoa_advanced)
 * [Error Handling - 권문범](https://www.icloud.com/keynote/0jmwjvBpaiRPjl_gwMe636xRA#.Rx._Error_Handling)
 * [Schedulers - 권문범](https://www.icloud.com/keynote/0-ZRgH9hCBki2AgrRLHwj2UWw#.Rx._Scheduler)
+* MVVM - 권문범
 
 ### 아카(Akka)
 * [Introducing Akka-이정훈](https://medium.com/@ahaljh/introducing-akka-a47c0222be6a)
