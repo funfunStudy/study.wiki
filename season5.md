@@ -17,7 +17,7 @@
 |------------|:------:|------:| ------:|------:|
 | 2017.11.09 | 알고리즘 |알고리즘| 알고리즘 | 알고리즘 |
 | 2017.11.14 |        |      |xxxxxxx|xxxxxxx|
-| 2017.11.22 |xxxxxxx|xxxxxxx|       |       |
+| 2017.11.22 |xxxxxxx|xxxxxxx|       | Why functional programming matters |
 | 2017.12.05 |       |       |xxxxxxx|xxxxxxx|
 | 2017.12.12 | 알고리즘| 알고리즘|알고리즘  | 알고리즘|
 | 2017.12.19 |xxxxxxx|xxxxxxx|       |       |
