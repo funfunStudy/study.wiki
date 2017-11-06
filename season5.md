@@ -17,20 +17,20 @@
 |------------|:------:|------:| ------:|------:|
 | 2017.11.09 | 알고리즘 |알고리즘| 알고리즘 | 알고리즘 |
 | 2017.11.14 |        |      |xxxxxxx|xxxxxxx|
-| 2017.11.22 |xxxxxxx|xxxxxxx|       | Why functional programming matters |
+| 2017.11.22 |xxxxxxx|Haskell I/O|       | Why functional programming matters |
 | 2017.12.05 |       |       |xxxxxxx|xxxxxxx|
 | 2017.12.12 | 알고리즘| 알고리즘|알고리즘  | 알고리즘|
-| 2017.12.19 |xxxxxxx|xxxxxxx|       |       |
+| 2017.12.19 |xxxxxxx|Haskell I/O|       |       |
 | 2017.12.26 |        |      |xxxxxxx|xxxxxxx|
-| 2018.01.02 |xxxxxxx|xxxxxxx|       |       |
+| 2018.01.02 |xxxxxxx|Haskell I/O|       |       |
 | 2018.01.09 | 알고리즘 | 알고리즘| 알고리즘 | 알고리즘|
 | 2018.01.16 |        |      |xxxxxxx|xxxxxxx|
-| 2018.01.23 |xxxxxxx|xxxxxxx|        |       |
+| 2018.01.23 |xxxxxxx|Functors, Applicative Functors and Monoids|        |       |
 | 2018.01.30 |        |        |xxxxxxx|xxxxxxx|
 | 2018.02.06 | 알고리즘 | 알고리즘 | 알고리즘 | 알고리즘|
-| 2018.02.13 |xxxxxxx|xxxxxxx|        |       |
+| 2018.02.13 |xxxxxxx||        |       |
 | 2018.02.20 |        |      |xxxxxxx|xxxxxxx|
-| 2018.02.27 |xxxxxxx|xxxxxxx|       |       |
+| 2018.02.27 |xxxxxxx|Functors, Applicative Functors and Monoids|       |       |
 | 2018.03.06 | 알고리즘 |알고리즘 | 알고리즘 | 알고리즘 |
 | 2018.03.13 |        |      |xxxxxxx|xxxxxxx|
-| 2018.03.20 |xxxxxxx|xxxxxxx|       |       |
+| 2018.03.20 |xxxxxxx|Functors, Applicative Functors and Monoids|       |       |
