@@ -15,9 +15,9 @@
 
 |            | 우명인   | 조재용 | Jeremy |  이원제 |
 |------------|:------:|------:| ------:|------:|
-| 2017.11.14 |        |      |xxxxxxx|xxxxxxx|
-| 2017.11.22 |xxxxxxx|Haskell I/O|       | Why functional programming matters |
-| 2017.12.05 |       |       |xxxxxxx|xxxxxxx|
+| 2017.11.14 |   발표  |       |   발표  |       |
+| 2017.11.22 |        |Haskell I/O|       | Why functional programming matters |
+| 2017.12.05 | 알고리즘 |
 | 2017.12.12 | 알고리즘| 알고리즘|알고리즘  | 알고리즘|
 | 2017.12.19 |xxxxxxx|Haskell I/O|       |       |
 | 2017.12.26 |        |      |xxxxxxx|xxxxxxx|
