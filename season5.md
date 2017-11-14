@@ -14,7 +14,7 @@
    * 실습은 문제 풀이보다는 리뷰를 더 중심적으로 합니다.
 
 |            |  우명인  | 조재용 | Jeremy |  이원제 |
-|------------|:-------:|:------:|:------:|:-------:|
+|------------|-------|-------|-------|-------|
 | 2017.11.14 |  발표자  |       |  발표자  |       |
 | 2017.11.22 |        |Haskell I/O|       | Why functional programming matters |
 | 2017.12.05 |알고리즘                            ||||
@@ -27,9 +27,9 @@
 | 2018.01.23 |        |Functors, Applicative Functors and Monoids|        |  발표자  |
 | 2018.01.30 |  발표자  |        |  발표자  ||
 | 2018.02.06 |알고리즘|알고리즘|알고리즘|알고리즘|
-| 2018.02.13 ||Functors, Applicative Functors and Monoids|        |  발표자  |
+| 2018.02.13 |        |Functors, Applicative Functors and Monoids|        |  발표자  |
 | 2018.02.20 |  발표자  |      |  발표자  ||
-| 2018.02.27 ||Functors, Applicative Functors and Monoids|       |  발표자  |
+| 2018.02.27 |        |Functors, Applicative Functors and Monoids|       |  발표자  |
 | 2018.03.06 |알고리즘|알고리즘|알고리즘|알고리즘|
 | 2018.03.13 |  발표자  |      |  발표자  ||
 | 2018.03.20 |       |  발표자  |       |  발표자  |
