@@ -22,7 +22,7 @@
 | 2017.12.19 |        |Haskell I/O|       |  발표자  |
 | 2017.12.26 |  발표자  |       |  발표자  |       |
 | 2018.01.02 | 알고리즘 | 알고리즘 | 알고리즘 | 알고리즘 |
-| 2018.01.09 |        |Haskell I/O|       |  발표자  |
+| 2018.01.09 |        |Haskell I/O|       |  Functional Programming with Kotlin  |
 | 2018.01.16 |  발표자  |       |  발표자  |       |
 | 2018.01.23 |        |Functors, Applicative Functors and Monoids|        |  발표자  |
 | 2018.01.30 |  발표자  |       |  발표자  |       |
