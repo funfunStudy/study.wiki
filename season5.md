@@ -18,7 +18,7 @@
 | 2017.11.14 | jetBrainsNight 서울 발표 리뷰 |       |  [함수형 프로그래밍이란 무엇인가?](http://sungjk.github.io/2017/11/06/funcional-scala-1.html)  |       |
 | 2017.11.22 |        |Haskell I/O|       | Why functional programming matters |
 | 2017.12.05 | 알고리즘 | 알고리즘 | 알고리즘 | 알고리즘 |
-| 2017.12.12 |  발표자  |       |  발표자  |       |
+| 2017.12.13 |  발표자  |       | [함수적 자료구조](http://sungjk.github.io/2017/11/15/functional-scala-2.html)  |       |
 | 2017.12.19 |        |Haskell I/O|       |  발표자  |
 | 2017.12.26 |  발표자  |       |  발표자  |       |
 | 2018.01.02 | 알고리즘 | 알고리즘 | 알고리즘 | 알고리즘 |
