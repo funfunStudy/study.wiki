@@ -21,7 +21,7 @@
 | 2017.12.13 |  발표자  |       | [함수적 자료구조](http://sungjk.github.io/2017/11/15/functional-scala-2.html)  |       |
 | 2017.12.19 |        |Haskell I/O|       |  발표자  |
 | 2017.12.26 |  발표자  |       |    |    발표자   |
-| 2018.01.02 | 알고리즘 | 알고리즘 | 알고리즘 | 알고리즘 |
+| 2018.01.03 |  | 발표자 | [예외를 이용하지 않은 오류 처리](http://sungjk.github.io/2017/11/25/functional-scala-3.html) |  |
 | 2018.01.09 |        |Haskell I/O|       |  Functional Programming with Kotlin  |
 | 2018.01.16 |  발표자  |       |  발표자  |       |
 | 2018.01.23 |        |Functors, Applicative Functors and Monoids|        |  발표자  |
