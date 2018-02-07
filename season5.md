@@ -22,7 +22,7 @@
 | 2017.12.19 |        |Haskell I/O|       |  발표자  |
 | 2017.12.26 |  발표자  |       |    |    발표자   |
 | 2018.01.03 |  | 발표자 | [예외를 이용하지 않은 오류 처리](http://sungjk.github.io/2017/11/25/functional-scala-3.html) |  |
-| 2018.01.09 |        |Haskell I/O|       |  Functional Programming with Kotlin  |
+| 2018.01.09 | 알고리즘 | 알고리즘 | 알고리즘 |  알고리즘 |
 | 2018.01.17 |  [대수적 타입](https://medium.com/@lazysoul/%EB%8C%80%EC%88%98%EC%A0%81-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%83%80%EC%9E%85%EC%9D%B4-algebraic-data-type-%EC%9D%B4%EB%9E%80-26d9e73d96b6)  |       |  발표자  |       |
 | 2018.01.24 |        |Functors, Applicative Functors and Monoids|        |  발표자  |
 | 2018.01.31 |  알고리즘  | 알고리즘 | 알고리즘 | 알고리즘 |
