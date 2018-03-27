@@ -13,3 +13,6 @@
 * [Season3 - 함수형 프로그래밍에 대해서2 - 2017.01.31 ~ 2017.04.18](https://github.com/funfunStudy/study/wiki/season3)
 * [Season2 - 함수형 프로그래밍에 대해서1 - 2016.07.26 ~ 2016.12.06](https://github.com/funfunStudy/study/wiki/season2)
 * [Season1 - 함수형 프로그래밍을 익히기 위한 Scala 공부 - 2016.03.15 ~ 2016.07.20](https://github.com/funfunStudy/study/wiki/season1)
+
+## 알림
+* [시즌 4 회고 및 킥오프 알람](https://github.com/funfunStudy/study/wiki/season5noti)
