@@ -17,3 +17,7 @@
 ## 비정기 발표
 제한 없이 공유하고 싶은 내용이 있다면 언제든 발표하시면 됩니다.(정기 발표에서 대신 해도 됨)
 
+## 발표자료
+* 명인 (출판할 책이라 발표자료를 공유하지 않습니다. 책이 출판되면 책을 사서 봐주세요 ^^)
+* 상민 [카테고리 이론](https://github.com/KimDaesap/category-theory-via-csharp/blob/master/01.fundamentals.md)
+
