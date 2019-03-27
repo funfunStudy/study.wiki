@@ -19,7 +19,7 @@
 
 ## 발표자료
 * 규하  [함수형프로그래밍정리](https://medium.com/@ambush/%ED%95%A8%EC%88%98%ED%98%95-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-5082b36f6488)
-*  금  함수형 사고
+*  금  [함수형 사고](https://pnurep.github.io/functional%20programming/functional-Thinking-chapter-1/)
 * 은실  자유주제 아티클
 * if (exsist) 명인 else 재용 (출판할 책이라 발표자료를 공유하지 않습니다. 책이 출판되면 책을 사서 봐주세요 ^^)
 * 재용 [하스켈](https://jaeyongcho.gitbooks.io/learnyouahaskell/content/)
