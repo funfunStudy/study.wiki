@@ -7,7 +7,7 @@
 * [뻔뻔한 발표](https://github.com/funfunStudy/study/wiki/conference)
 
 ## 진행상황
-* [Season8 - 함수형 프로그래밍에 대해서7 - 2019.05.21 ~ 2019.10.01](https://github.com/funfunStudy/study/wiki/Season-8)
+* [Season8 - 함수형 프로그래밍에 대해서7 - 2019.05.21 ~ 2019.10.01](https://github.com/funfunStudy/study/wiki/season8)
 * [Season7 - 함수형 프로그래밍에 대해서6 - 2018.10.24 ~ 2018.03.27](https://github.com/funfunStudy/study/wiki/season7)
 * [Season6 - 함수형 프로그래밍에 대해서5 - 2018.05.09 ~ 2018.09.05](https://github.com/funfunStudy/study/wiki/season6)
 * [Season5 - 함수형 프로그래밍에 대해서4 - 2017.11.14 ~ 2018.03.21](https://github.com/funfunStudy/study/wiki/season5)
