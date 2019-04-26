@@ -1,5 +1,5 @@
 # 뻔뻔한 발표 
- * [6회](#)
+ * [6회](https://github.com/funfunStudy/study/wiki/6회-뻔뻔한-발표)
  * [5회](https://github.com/funfunStudy/study/wiki/5회-뻔뻔한-발표)
  * [4회](https://github.com/funfunStudy/study/wiki/4회-뻔뻔한-발표)
  * [3회](https://github.com/funfunStudy/study/wiki/3회-뻔뻔한-발표)
