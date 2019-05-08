@@ -21,5 +21,4 @@
 ## 발표자료
 * 규하 [함수형 코틀린 책 리뷰](https://gyooha.gitbook.io/book-review/~/drafts/-LZAJr9-4pObomcF6M5u/primary/)
 * 금 [-](#)
-* 은실 [하스켈 책 번역](http://learnyouahaskell.com/chapters)
 * 성중 [-](#)
