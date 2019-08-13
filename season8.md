@@ -19,6 +19,3 @@
 제한 없이 공유하고 싶은 내용이 있다면 언제든 발표하시면 됩니다.(정기 발표에서 대신 해도 됨)
 
 ## 발표자료
-* 규하 [함수형 코틀린 책 리뷰](https://gyooha.gitbook.io/book-review/~/drafts/-LZAJr9-4pObomcF6M5u/primary/)
-* 금 [-](#)
-* 성중 [-](#)
