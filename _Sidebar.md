@@ -20,3 +20,4 @@
 * [뻔뻔한 발표-4](https://github.com/funfunStudy/study/wiki/4%ED%9A%8C-%EB%BB%94%EB%BB%94%ED%95%9C-%EB%B0%9C%ED%91%9C)
 * [뻔뻔한 발표-5](https://github.com/funfunStudy/study/wiki/5%ED%9A%8C-%EB%BB%94%EB%BB%94%ED%95%9C-%EB%B0%9C%ED%91%9C)
 * [뻔뻔한 발표-6](https://github.com/funfunStudy/study/wiki/6%ED%9A%8C-%EB%BB%94%EB%BB%94%ED%95%9C-%EB%B0%9C%ED%91%9C)
+* [뻔뻔한 발표-7](https://github.com/funfunStudy/study/wiki/7%ED%9A%8C-%EB%BB%94%EB%BB%94%ED%95%9C-%EB%B0%9C%ED%91%9C)
