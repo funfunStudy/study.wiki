@@ -18,4 +18,3 @@
 * [Season1 - 함수형 프로그래밍을 익히기 위한 Scala 공부 - 2016.03.15 ~ 2016.07.20](https://github.com/funfunStudy/study/wiki/season1)
 
 ## 알림
-* 시즌 7 회고 및 킥오프 알람
