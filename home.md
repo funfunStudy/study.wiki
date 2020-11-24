@@ -8,6 +8,7 @@
 
 ## 진행상황
 * [갑자기 스터디 - Android Jetpack Compose](https://github.com/funfunStudy/compose)
+* [Season10 - 함수형 프로그래밍에 대해서9 - 2020.10.27 ~ ](https://github.com/funfunStudy/study/wiki/season10)
 * [Season9 - 함수형 프로그래밍에 대해서8 - 2020.01.07 ~ 2020.08.25](https://github.com/funfunStudy/study/wiki/season9)
 * [Season8 - 함수형 프로그래밍에 대해서7 - 2019.05.21 ~ 2019.10.29](https://github.com/funfunStudy/study/wiki/season8)
 * [Season7 - 함수형 프로그래밍에 대해서6 - 2018.10.24 ~ 2018.03.27](https://github.com/funfunStudy/study/wiki/season7)
