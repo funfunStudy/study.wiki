@@ -1,5 +1,5 @@
 ## Season10
-* 기간 : 2020.10.27 ~ 
+* 기간 : 2020.10.27 ~ 2021.01.26
 * 시간 : 매주 화요일 20시30분 ~ 22시
 * 장소 : 온라인(Hangout)으로 진행
 * 참가신청 : ajax0615@gmail.com, myeonginwoo@gmail.com 으로 문의 
@@ -10,3 +10,4 @@
 
 ## 스터디 자료
 - https://sungjk.github.io/2020/11/08/practical-modern-java.html
+- https://www.notion.so/sungjk/Practical-Modern-Java-67d03d8e569e4d66b47fe3ab587ce20f
